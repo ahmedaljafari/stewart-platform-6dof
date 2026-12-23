@@ -1,0 +1,41 @@
+partdown 2
+assembly "Ușă" {
+  param width: length = 1295 in 600..1400 "Lățimea ușii"
+  // 1 for the door that hangs upright, -1 for the one that hangs turned over.
+  param up: count = 1 in -1..1
+  let tall = 1278
+  use hinge = part("hinge_half.part")
+  use more_hinges = part("hinge_half.part", copies: 2)
+  use stiles = part("profile45.part", length: 1278, copies: 2)
+  use rails = part("profile45.part", length: width - 90, copies: 2)
+  use pane = part("panel.part", width: width - 72, height: 1206)
+  use grip = part("handle.part")
+  use corners = part("warning_corner.part", copies: 2)
+  use key = part("lock_key.part")
+  use low_key = part("lock_key.part")
+  frame h1 = place(origin: [0, 0, 505], z: [0, 0, 1], x: [1, 0, 0])
+  frame h2 = place(origin: [0, 0, -505], z: [0, 0, 1], x: [1, 0, 0])
+  joint hinge_1 = fixed(h1, more_hinges[0].pin, same_way: true)
+  joint hinge_2 = fixed(h2, more_hinges[1].pin, same_way: true)
+  frame s1 = place(origin: [25, 29.5, -639], z: [0, 0, 1], x: [1, 0, 0])
+  frame s2 = place(origin: [width - 20, 29.5, -639], z: [0, 0, 1], x: [1, 0, 0])
+  joint stile_1 = fixed(s1, stiles[0].foot, same_way: true)
+  joint stile_2 = fixed(s2, stiles[1].foot, same_way: true)
+  frame r1 = place(origin: [47.5, 29.5, -616.5], z: [1, 0, 0], x: [0, 1, 0])
+  frame r2 = place(origin: [47.5, 29.5, 616.5], z: [1, 0, 0], x: [0, 1, 0])
+  joint rail_1 = fixed(r1, rails[0].foot, same_way: true)
+  joint rail_2 = fixed(r2, rails[1].foot, same_way: true)
+  frame p1 = place(origin: [width / 2 + 2.5, 29.5, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint pane_seat = fixed(p1, pane.center, same_way: true)
+  frame g1 = place(origin: [width - 20, 7, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint grip_seat = fixed(g1, grip.back, same_way: true)
+  frame w1 = place(origin: [width + 1, 7, 637.5], z: [0, 0, -1], x: [-1, 0, 0])
+  frame w2 = place(origin: [width + 1, 7, -637.5], z: [-1, 0, 0], x: [0, 0, 1])
+  joint corner_1 = fixed(w1, corners[0].back, same_way: true)
+  joint corner_2 = fixed(w2, corners[1].back, same_way: true)
+  frame k1 = place(origin: [1165, 52, up * 616.5], z: [0, 0, 1], x: [-1, 0, 0])
+  joint key_seat = fixed(k1, key.back, same_way: true)
+  // why: a second monitored lock at the bottom keeps the free corner from being pulled open.
+  frame k2 = place(origin: [1165, 52, -up * 616.5], z: [0, 0, 1], x: [-1, 0, 0])
+  joint low_key_seat = fixed(k2, low_key.back, same_way: true)
+}

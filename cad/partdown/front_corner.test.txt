@@ -1,0 +1,53 @@
+{
+ "title": "Colț din față, 500 N",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 5,
+ "body": "front_rail",
+ "dependsOn": [
+  "posts",
+  "plates_a",
+  "plates_b",
+  "roof",
+  "top_rails"
+ ],
+ "partMaterial": "6061-T6",
+ "partMade": {
+  "formedBy": "Bought",
+  "mark": 3637985209,
+  "others": "d1hdcuni2166136261:0nhoe,20sud,2exv5,2qci0 8qcmh jghjn 10.5 3620000 0 650 46 627.5,5gvij,669pt,8mjwr,a3k42,a7do8,acm94,amtng,bohrf,fk506,fmvwx,fnzsq,i2dd8,iodeo,j1u5b,k0cau,kt0m8,lqkir,mxpyr,ohirt,q17mq ifvzy vpenm 5.65 1140000 819.2 857.9 -35.5 419.6,skaq5,t1fwi,t57jp,uvj3u,uzh3g qnn1p sspel 53.6 161000000 1005.8 534.8 -765.5 744.8,wrbm8,xcg13,ydom8,zaeei,ztcke pprjt bych9 26.4 15200000 601.2 866.7 0 627.5",
+  "touchedWhenRun": [1,0,0]
+ },
+ "partBox": [
+  [-22.5,-45,0],
+  [22.5,45,1300]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "clamps": [
+  {
+   "name": "Capătul de la stâlp",
+   "faces": [
+    "bar flat [0,0,-1] from [-22.5,-45,0] to [22.5,45,0] 0t7z-lpm3-64-@lygg"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Apăsare la colț",
+   "faces": [
+    "bar flat [0,0,1] from [-22.5,-45,1300] to [22.5,45,1300] 0t7z-lpm3-64-@r9rl"
+   ],
+   "newtons": [0,-500,0],
+   "supports": false
+  },
+  {
+   "name": "Plafon",
+   "faces": [
+    "bar flat [0,0,1] from [-22.5,-45,1300] to [22.5,45,1300] 0t7z-lpm3-64-@r9rl"
+   ],
+   "newtons": [0,-49.03325,0],
+   "supports": false
+  }
+ ]
+}

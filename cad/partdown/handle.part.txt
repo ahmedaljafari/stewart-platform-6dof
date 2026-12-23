@@ -1,0 +1,11 @@
+partdown 2
+part "Mâner" {
+  bought
+  material "PA12"
+  color "#4e5157"
+  designation "Mâner arcuit 160"
+  bow = tube(along: [[0, 0, -75], [0, -42, -75], [0, -42, 75], [0, 0, 75]], d: 18, bend: 20)
+  sketch foot_plan on xz { feet = rect(26, 36, center: [0, 75], corner: 6) + rect(26, 36, center: [0, -75], corner: 6) }
+  feet = extrude(foot_plan, 8)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

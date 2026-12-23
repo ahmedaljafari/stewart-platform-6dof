@@ -1,0 +1,25 @@
+partdown 2
+part "Panou de comandă" {
+  bought
+  material "PA12"
+  color "#6b7077"
+  mass 1500 g
+  designation "Cutie de comandă înclinată: Start verde, Resetare albastră, Oprire de urgență roșie"
+  // Back on the plane x = 0, sloped front toward +X.
+  sketch side_plan on xz { outline = polygon([[0, -70], [120, -70], [120, -35], [70, 70], [0, 70]], corner: 5) }
+  box = extrude(side_plan, 200, both: true)
+  frame slope = place(origin: [95, 0, 17.5], z: [0.9029, 0, 0.4299], x: [0, 1, 0])
+  sketch stop_ring_plan on slope { ring = circle(d: 50, center: [62, 0]) }
+  stop_ring = extrude(stop_ring_plan, 3, from: -1)
+  sketch stop_plan on slope { cap = circle(d: 40, center: [62, 0]) }
+  stop_cap = extrude(stop_plan, 24, from: -1)
+  sketch reset_plan on slope { cap = circle(d: 24, center: [0, 0]) }
+  reset_cap = extrude(reset_plan, 9, from: -1)
+  sketch start_plan on slope { cap = circle(d: 24, center: [-55, 0]) }
+  start_cap = extrude(start_plan, 9, from: -1)
+  color stop_ring "#f0c020"
+  color stop_cap "#d3272c"
+  color reset_cap "#2f6fc4"
+  color start_cap "#2e9e57"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Panou policarbonat" {
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  color "#6d777f"
+  made by cnc_router
+  or made by saw then drill
+  param width: length = 621 in 200..1400 "Lățime"
+  param height: length = 1269 in 200..1400 "Înălțime"
+  sketch plan on xz { outline = rect(width, height, corner: 2) }
+  sheet = extrude(plan, 5, both: true)
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

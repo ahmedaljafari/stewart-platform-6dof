@@ -1,0 +1,16 @@
+partdown 2
+part "Șurub cu cap cilindric" {
+  bought
+  material "1018 steel"
+  color "#9aa0a6"
+  designation "ISO 4762 M{d} x {length}"
+  param d: length = 8 in 6..12 "Diametru"
+  param length: length = 25 in 10..60 "Lungime"
+  sketch shank_plan on xy { outline = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { outline = circle(d: 1.5 * d) }
+  head = extrude(head_plan, d)
+  sketch key_plan on head.top { key = ngon(6, across: d * 0.75) }
+  key = cut(key_plan, depth: d / 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

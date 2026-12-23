@@ -1,0 +1,14 @@
+partdown 2
+part "Ancoră de pardoseală" {
+  bought
+  material "1018 steel"
+  color "#c9ced3"
+  designation "Ancoră mecanică M12 x 110 pentru beton, cu piuliță și șaibă"
+  sketch rod_plan on xy(-92) { outline = circle(d: 12) }
+  rod = extrude(rod_plan, 110)
+  sketch washer_plan on xy { outline = circle(d: 24) }
+  washer = extrude(washer_plan, 2.5)
+  sketch nut_plan on xy(2.5) { outline = ngon(6, across: 18) }
+  nut = extrude(nut_plan, 10)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

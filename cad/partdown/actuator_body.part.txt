@@ -1,0 +1,32 @@
+partdown 2
+part "Actuator liniar, corp" {
+  bought
+  material "6061-T6"
+  color "#c3c9ce"
+  designation "Cilindru electric ISO 15552 mărimea 50, cursă min. 120 mm, min. 2 kN, set de montaj paralel cu interfață în spate"
+  // Its mounts follow ISO 15552 size 50.
+  // rough: housing and tube are typical sizes, not one maker's catalog drawing
+  param tube_d: length = 50 in 46..54 "Diametrul tubului"
+  param tube_end: length = 380 in 340..385 "Capătul tubului"
+  let tl = tube_end - 73
+
+  sketch box_plan on xy(27) { outline = rect(128, 65, center: [31.5, 0], corner: 10) }
+  box = extrude(box_plan, 48)
+  box_rim = chamfer(edges(box.top + box.bottom, box.sides), 2)
+  sketch tube_plan on xy(73) { outline = circle(d: tube_d) }
+  tube = extrude(tube_plan, tl)
+  sketch collar_plan on xy(tube_end - 36) { outline = circle(d: tube_d + 11) }
+  collar = extrude(collar_plan, 36)
+  collar_rim = chamfer(edges(collar.end, collar.sides), 2)
+  // The rod runs inside, so the tube is hollow.
+  sketch hollow_plan on collar.end { outline = circle(d: 34) }
+  hollow = cut(hollow_plan, depth: tube_end - 77)
+  sketch bush_plan on xy(tube_end - 30) { outline = circle(d: 36) - circle(d: 28.2) }
+  bush = extrude(bush_plan, 28)
+  box_screws = hole(box.front, at: [[-20, 39], [-20, 63], [30, 39], [30, 63]], d: 9, depth: 5)
+  box_screws_b = hole(box.back, at: [[20, 39], [20, 63], [-30, 39], [-30, 63]], d: 9, depth: 5)
+
+  frame pin2 = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame axis_line = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [63, 0, 75], z: [0, 0, 1], x: [1, 0, 0])
+}

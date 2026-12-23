@@ -1,0 +1,18 @@
+partdown 2
+part "Servomotor" {
+  bought
+  material "1018 steel"
+  color "#4e5157"
+  mass 1200 g
+  designation "Servomotor NEMA 23 cu encoder și frână de siguranță cu arc, care se închide la lipsa tensiunii"
+  sketch plan on xy { outline = rect(56, 56, corner: 5) }
+  body = extrude(plan, 82)
+  sketch groove_plan on xy(60) { ring = rect(60, 60) - rect(53, 53, corner: 5) }
+  groove = cut(groove_plan, depth: 2)
+  top_rim = chamfer(edges(body.top, body.sides), 3)
+  sketch cap_plan on body.top { cap = circle(d: 38) }
+  cap = extrude(cap_plan, 4)
+  sketch plug_plan on yz(28) { plug = rect(24, 18, center: [0, 70]) }
+  plug = extrude(plug_plan, 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,1830 @@
+{
+ "title": "Build it",
+ "about": "Fabrică piesele și montează mașina",
+ "show": "build",
+ "format": "2.118",
+ "buy": [
+  {
+   "name": "Placă aluminiu 6061-T6, 25 mm",
+   "note": "Pentru placa de bază. Cere debitare cu adaos de prelucrare.",
+   "count": 1
+  },
+  {
+   "name": "Placă aluminiu 6061-T6, 25 mm",
+   "note": "Pentru platforma mobilă, frezată la {platform.thick as length}, și pentru flanșa de sarcină.",
+   "count": 1
+  },
+  {
+   "name": "Bloc aluminiu 6061-T6, min. 105 × 105 × 105 mm",
+   "note": "Pentru cubul de test.",
+   "count": 1
+  },
+  {
+   "name": "Bare de oțel pentru furci și cruci",
+   "note": "Pentru 12 furci și 6 cruci. Lasă atelierul să aleagă semifabricatul."
+  },
+  {
+   "name": "Conectori pentru profil 45, canal 10",
+   "note": "Pentru îmbinările cap la cap ale cadrului și ușilor. Nu sunt desenați.",
+   "count": 30
+  },
+  {
+   "name": "Piulițe de canal M8, canal 10",
+   "note": "Cu rezervă. Prind colțare, plăci, balamale, plafon, mânere și cutii.",
+   "count": 130
+  },
+  {
+   "name": "Șuruburi M8 × 60, clasa 8.8",
+   "note": "Prind interblocările de jos și suporturile lor pe placa mașinii. Alege lungimea după interblocarea cumpărată.",
+   "count": 4
+  },
+  {
+   "name": "Șuruburi M8 × 14, clasa 8.8",
+   "note": "Pentru balamale și alte piese prinse în canal. Cele pentru plăci și colțare sunt deja în listă. Verifică să nu atingă fundul canalului.",
+   "count": 40
+  },
+  {
+   "name": "Șuruburi M8 × 20, clasa 8.8",
+   "note": "Prind cubul de test pe flanșă.",
+   "count": 4
+  },
+  {
+   "name": "Garnitură pentru panou de 5 mm în canal 10",
+   "note": "Circa 26 m, pentru toate panourile."
+  },
+  {
+   "name": "Șuruburi M5 pentru servomotoare",
+   "note": "Patru de fiecare motor. Lungimea o dă producătorul cilindrului.",
+   "count": 24
+  },
+  {
+   "name": "Servodrivere cu funcție STO",
+   "note": "Potrivite cu motoarele și frânele lor. La orice oprire, STO taie cuplul, dar nu ține greutatea. Frânele trebuie să se închidă odată cu el.",
+   "count": 6
+  },
+  {
+   "name": "Controler de mișcare pe 6 axe",
+   "note": "Trebuie să calculeze cinematica inversă și să respingă orice poziție care depășește cursele sau înclină un cap de tijă peste 14°. Limita pe cilindru singură nu ajunge.",
+   "count": 1
+  },
+  {
+   "name": "Controler de siguranță și tablou electric",
+   "note": "Proiectate și executate de un electrician calificat, pentru cele patru interblocări și toate opririle. Ușile se deblochează doar după oprirea confirmată, iar frânele se închid la orice oprire și la pană de curent.",
+   "count": 1
+  },
+  {
+   "name": "Blocant de filet mediu",
+   "note": "Pentru șuruburile robotului."
+  },
+  {
+   "name": "Vaselină pentru articulații"
+  },
+  {
+   "name": "Întrerupător general blocabil cu lacăt",
+   "note": "Pe ușa tabloului electric, în afara incintei. Curentul îl alege electricianul.",
+   "count": 1
+  },
+  {
+   "name": "Lacăt cu cheie unică și etichetă „Nu porni”",
+   "note": "Câte unul pentru fiecare persoană care intră în incintă."
+  },
+  {
+   "name": "Inele pivotante de ridicare M12, min. 400 kg fiecare",
+   "note": "Pentru placa mașinii. Filetul de sub umăr are cel mult 12 mm, ca să nu iasă pe sub placă. Dacă nu găsești, cere ridicare cu magnet sau ventuze certificate.",
+   "count": 4
+  },
+  {
+   "name": "Inele de ridicare M8, min. 100 kg fiecare",
+   "note": "Pentru platforma mobilă, în găurile flanșei. Filet de cel mult 18 mm.",
+   "count": 4
+  },
+  {
+   "name": "Popici reglabili de susținere, min. 2 kN fiecare",
+   "note": "Se pun sub platformă înainte de lucrul sub ea. Înălțime reglabilă între 500 și 660 mm, cu blocare mecanică.",
+   "count": 3
+  },
+  {
+   "name": "Șuruburi M5 × 20 cu piulițe",
+   "note": "Prind panoul de comandă pe suportul lui. Verifică găurile cutiei cumpărate.",
+   "count": 4
+  }
+ ],
+ "tools": [
+  "Chei hexagonale 5, 6 și 10 mm",
+  "Cheie dinamometrică 10–100 N·m",
+  "Clești pentru siguranțe",
+  "Nivelă de precizie și ruletă",
+  "Stivuitor, doar pentru transportul plăcii pe palet",
+  "Macara de atelier și chingi, pentru min. 500 kg, cu cârlig deasupra locului de montaj",
+  "Mănuși, ochelari și încălțăminte de protecție"
+ ],
+ "before": [
+  {
+   "title": "Cere verificarea proiectului",
+   "note": "Este un concept de mașină, neconstruit și netestat. Un inginer calificat în siguranța mașinilor trebuie să facă analiza de risc înainte să comanzi ceva."
+  },
+  {
+   "title": "Verifică colțul din față",
+   "note": "La colțul dintre uși nu există montant. Grinda din față a fost verificată doar prin calcul, la 500 N, fără șuruburi. Cere inginerului să verifice prinderea ei și ușile trase de colț."
+  },
+  {
+   "title": "Alege cilindrii și capetele de tijă",
+   "note": "Prinderile din model urmează mărimea 50 din ISO 15552 și capete M16 × 1,5. Corpul cilindrului este tipic. Compară fișele tehnice cu modelul înainte de frezare, mai ales cursa, lungimea și motorul."
+  },
+  {
+   "title": "Pregătește locul și ridicarea",
+   "note": "Placa mașinii are circa {bed.grams as mass}, iar tot ansamblul circa {all.grams as mass}. Verifică pardoseala și lasă loc pentru deschiderea ușilor. Ridicarea o conduce o persoană autorizată."
+  },
+  {
+   "title": "Decide cum pui sarcina",
+   "note": "Cu mâna, cel mult 5 kg, pentru că te întinzi peste 60 cm. Pentru mai mult, inginerul alege o masă ridicătoare sau un braț de macara care intră prin ușile deschise. Plafonul nu lasă un cârlig de sus."
+  }
+ ],
+ "cut": {
+  "laser": {
+   "sheet": [
+    3000,
+    1500
+   ]
+  },
+  "cnc_router": {
+   "sheet": [
+    3050,
+    2050
+   ]
+  }
+ },
+ "making": [
+  {
+   "parts": [
+    "machine_bed.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Comandă placa mașinii tăiată laser",
+     "note": "Oțel de 12 mm. Cere planeitate și muchii debavurate.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Filetează găurile plăcii",
+     "note": "M12 pentru robot și pentru cele patru inele de ridicare, M8 pentru colțare. Filetează toată grosimea. Găurile de ancorare rămân netede.",
+     "by": "thread"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "base_plate.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Frezează placa de bază",
+     "note": "Trimite atelierului fișierul STEP. Fața de sus, care ține furcile, trebuie să fie plană.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+z",
+      "-z"
+     ]
+    },
+    {
+     "title": "Filetează găurile furcilor",
+     "note": "M8, adâncime utilă 22 mm.",
+     "by": "thread"
+    },
+    {
+     "title": "Eloxează placa închis la culoare",
+     "note": "Protejează filetele la eloxare.",
+     "by": "coat",
+     "with": "dip"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "platform.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Frezează platforma mobilă",
+     "note": "Lamajele șuruburilor sunt pe fața de sus.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+z",
+      "-z"
+     ]
+    },
+    {
+     "title": "Filetează găurile flanșei",
+     "note": "Patru găuri M8.",
+     "by": "thread"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "load_flange.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Frezează flanșa de sarcină",
+     "note": "Lamajele pentru cub sunt pe fața de jos.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+z",
+      "-z"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "test_cube.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Frezează cubul de test",
+     "note": "Marcajele laterale de 1,5 mm se fac cu o freză mică; colțurile lor pot rămâne rotunjite.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+z",
+      "-z",
+      "-y",
+      "+y",
+      "+x",
+      "-x"
+     ]
+    },
+    {
+     "title": "Filetează cubul",
+     "note": "M16 în centru și M8 în rest.",
+     "by": "thread"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "clevis.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Frezează furcile de articulație",
+     "note": "Șase au găuri de {low_forks_a.hole_d as length:1}, pentru bază, și axul la {low_forks_a.pin_d as length:0} H7. Celelalte șase au găuri de {high_forks_a.hole_d as length:1} și axul la {high_forks_a.pin_d as length:0} H7. Alezează ambele urechi din aceeași prindere.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+z",
+      "-z",
+      "+x"
+     ]
+    },
+    {
+     "title": "Filetează furcile de sus",
+     "note": "M8, doar în cele șase furci cu găuri de {high_forks_a.hole_d as length:1}. Marchează-le, ca să nu le încurci.",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cross.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Frezează crucile cardanice",
+     "note": "Alezează gaura axului la 12 H7.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+z",
+      "-z",
+      "+x",
+      "+y"
+     ]
+    },
+    {
+     "title": "Filetează crucile",
+     "note": "M10, pe două fețe opuse.",
+     "by": "thread"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "roof_mesh.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Comandă plafonul perforat",
+     "note": "Tablă de oțel de 2 mm, fără muchii tăioase.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Vopsește plafonul",
+     "note": "Vopsire în câmp electrostatic.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "corner_plate.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Taie plăcile de colț",
+     "note": "Oțel de 6 mm. Trei se montează întoarse față de celelalte. Debavurează muchiile.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Vopsește plăcile",
+     "note": "Vopsire în câmp electrostatic.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "warning_corner.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Taie colțurile de avertizare",
+     "note": "Aluminiu de 3 mm.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Vopsește-le galben cu negru",
+     "note": "Galben peste tot, apoi dungile negre cu bandă de mascare sau folie.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "panel.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Taie panourile din policarbonat",
+     "note": "Placă de 5 mm. Nu folosi acrilat, care se sparge în cioburi. Păstrează folia de protecție până la montaj.",
+     "by": "cut",
+     "with": "router"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lock_base.part"
+   ],
+   "steps": [
+    {
+     "title": "Taie cele două suporturi",
+     "note": "Din platbandă de aluminiu, cu grosimea finală de 11,5 mm.",
+     "by": "saw",
+     "with": "band"
+    },
+    {
+     "title": "Găurește suporturile",
+     "by": "drill",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "panel_bracket.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Taie suportul panoului",
+     "note": "Oțel de 10 mm. Debavurează muchiile.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Vopsește suportul",
+     "note": "Vopsire în câmp electrostatic.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Coboară placa mașinii cu macaraua",
+   "note": "Pune cele patru inele în găurile M12 dinspre colțuri și ridic-o orizontal, cu chingi lungi. Nimeni nu ține mâinile sau picioarele sub ea. Verifică întâi că pardoseala e beton potrivit și plan.",
+   "show": [
+    "bed"
+   ]
+  },
+  {
+   "title": "Ancorează placa mașinii",
+   "note": "Găurește pardoseala prin placă și pune ancorele după fișa lor. Scoate inelele de ridicare abia după ce placa stă toată pe pardoseală.",
+   "moves": [
+    {
+     "add": "anchors",
+     "on": "bed",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fixează placa de bază a robotului",
+   "note": "Are circa {base.grams as mass}, deci ridicați-o în doi. Strânge cele nouă șuruburi M12 în cruce, la circa 70 N·m.",
+   "moves": [
+    {
+     "add": "base",
+     "on": "bed",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "base_bolts_a",
+      "base_bolts_b",
+      "base_bolts_c"
+     ],
+     "on": "base",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fixează lanțurile port-cablu",
+   "note": "Prinde capătul de jos pe placa de bază. Lasă capătul de sus liber până la cablare.",
+   "moves": [
+    {
+     "add": "chains",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Prinde cele șase furci de jos",
+   "note": "Folosește furcile cu găuri netede, șuruburi M8 × 30 și blocant de filet. Strânge la circa 20 N·m.",
+   "moves": [
+    {
+     "add": [
+      "low_forks_a",
+      "low_forks_b"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "low_bolts_a",
+      "low_bolts_b"
+     ],
+     "on": "low_forks_a",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Pregătește cei șase cilindri",
+   "note": "Lucrează pe banc. Tija vine deja în cilindru. Prinde furca spate și motorul după manualul producătorului. Înșurubează capul de tijă M16 × 1,5, apoi strânge contrapiulița.",
+   "moves": [
+    {
+     "add": "rods_a[0]",
+     "on": "bodies_a[0]",
+     "from": [
+      -0.097717,
+      0.391989,
+      0.914765
+     ]
+    },
+    {
+     "add": "rears_a[0]",
+     "on": "bodies_a[0]",
+     "from": [
+      0.097717,
+      -0.391989,
+      -0.914765
+     ]
+    },
+    {
+     "add": "motors_a[0]",
+     "on": "bodies_a[0]",
+     "from": [
+      -0.097717,
+      0.391989,
+      0.914765
+     ]
+    },
+    {
+     "add": [
+      "rod_ends_a[0]",
+      "balls_a[0]"
+     ],
+     "on": "rods_a[0]",
+     "from": [
+      -0.097717,
+      0.391989,
+      0.914765
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "rods_a[1]",
+     "on": "bodies_a[1]",
+     "from": [
+      -0.290614,
+      -0.28062,
+      0.914765
+     ]
+    },
+    {
+     "add": "rears_a[1]",
+     "on": "bodies_a[1]",
+     "from": [
+      0.290614,
+      0.28062,
+      -0.914765
+     ]
+    },
+    {
+     "add": "motors_a[1]",
+     "on": "bodies_a[1]",
+     "from": [
+      -0.290614,
+      -0.28062,
+      0.914765
+     ]
+    },
+    {
+     "add": [
+      "rod_ends_a[1]",
+      "balls_a[1]"
+     ],
+     "on": "rods_a[1]",
+     "from": [
+      -0.290614,
+      -0.28062,
+      0.914765
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "rods_a[2]",
+     "on": "bodies_a[2]",
+     "from": [
+      0.388331,
+      -0.11137,
+      0.914765
+     ]
+    },
+    {
+     "add": "rears_a[2]",
+     "on": "bodies_a[2]",
+     "from": [
+      -0.388331,
+      0.11137,
+      -0.914765
+     ]
+    },
+    {
+     "add": "motors_a[2]",
+     "on": "bodies_a[2]",
+     "from": [
+      0.388331,
+      -0.11137,
+      0.914765
+     ]
+    },
+    {
+     "add": [
+      "rod_ends_a[2]",
+      "balls_a[2]"
+     ],
+     "on": "rods_a[2]",
+     "from": [
+      0.388331,
+      -0.11137,
+      0.914765
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "rods_b[0]",
+     "on": "bodies_b[0]",
+     "from": [
+      -0.391989,
+      0.097717,
+      0.914765
+     ]
+    },
+    {
+     "add": "rears_b[0]",
+     "on": "bodies_b[0]",
+     "from": [
+      0.391989,
+      -0.097717,
+      -0.914765
+     ]
+    },
+    {
+     "add": "motors_b[0]",
+     "on": "bodies_b[0]",
+     "from": [
+      -0.391989,
+      0.097717,
+      0.914765
+     ]
+    },
+    {
+     "add": [
+      "rod_ends_b[0]",
+      "balls_b[0]"
+     ],
+     "on": "rods_b[0]",
+     "from": [
+      -0.391989,
+      0.097717,
+      0.914765
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "rods_b[1]",
+     "on": "bodies_b[1]",
+     "from": [
+      0.11137,
+      -0.388331,
+      0.914765
+     ]
+    },
+    {
+     "add": "rears_b[1]",
+     "on": "bodies_b[1]",
+     "from": [
+      -0.11137,
+      0.388331,
+      -0.914765
+     ]
+    },
+    {
+     "add": "motors_b[1]",
+     "on": "bodies_b[1]",
+     "from": [
+      0.11137,
+      -0.388331,
+      0.914765
+     ]
+    },
+    {
+     "add": [
+      "rod_ends_b[1]",
+      "balls_b[1]"
+     ],
+     "on": "rods_b[1]",
+     "from": [
+      0.11137,
+      -0.388331,
+      0.914765
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "rods_b[2]",
+     "on": "bodies_b[2]",
+     "from": [
+      0.28062,
+      0.290614,
+      0.914765
+     ]
+    },
+    {
+     "add": "rears_b[2]",
+     "on": "bodies_b[2]",
+     "from": [
+      -0.28062,
+      -0.290614,
+      -0.914765
+     ]
+    },
+    {
+     "add": "motors_b[2]",
+     "on": "bodies_b[2]",
+     "from": [
+      0.28062,
+      0.290614,
+      0.914765
+     ]
+    },
+    {
+     "add": [
+      "rod_ends_b[2]",
+      "balls_b[2]"
+     ],
+     "on": "rods_b[2]",
+     "from": [
+      0.28062,
+      0.290614,
+      0.914765
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Montează crucile pe cilindri",
+   "note": "Tot pe banc: pune crucea în furca spate și prinde-o cu două șuruburi cu umăr, cu blocant de filet. Trebuie să se rotească liber.",
+   "moves": [
+    {
+     "add": "crosses_a[0]",
+     "on": "rears_a[0]",
+     "from": [
+      0.097717,
+      -0.391989,
+      -0.914765
+     ]
+    },
+    {
+     "add": "stubs_a[0]",
+     "on": "crosses_a[0]",
+     "from": [
+      -0.2976,
+      0.8478,
+      -0.439
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "stubs_a[1]",
+     "on": "crosses_a[0]",
+     "from": [
+      0.2976,
+      -0.8478,
+      0.439
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crosses_a[1]",
+     "on": "rears_a[1]",
+     "from": [
+      0.290614,
+      0.28062,
+      -0.914765
+     ]
+    },
+    {
+     "add": "stubs_a[2]",
+     "on": "crosses_a[1]",
+     "from": [
+      -0.6335,
+      -0.616,
+      -0.4682
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "stubs_a[3]",
+     "on": "crosses_a[1]",
+     "from": [
+      0.6335,
+      0.616,
+      0.4682
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crosses_a[2]",
+     "on": "rears_a[2]",
+     "from": [
+      -0.388331,
+      0.11137,
+      -0.914765
+     ]
+    },
+    {
+     "add": "stubs_a[4]",
+     "on": "crosses_a[2]",
+     "from": [
+      0.8371,
+      -0.3229,
+      -0.4415
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "stubs_a[5]",
+     "on": "crosses_a[2]",
+     "from": [
+      -0.8371,
+      0.3229,
+      0.4415
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crosses_b[0]",
+     "on": "rears_b[0]",
+     "from": [
+      0.391989,
+      -0.097717,
+      -0.914765
+     ]
+    },
+    {
+     "add": "stubs_b[0]",
+     "on": "crosses_b[0]",
+     "from": [
+      0.8478,
+      -0.2976,
+      0.439
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "stubs_b[1]",
+     "on": "crosses_b[0]",
+     "from": [
+      -0.8478,
+      0.2976,
+      -0.439
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crosses_b[1]",
+     "on": "rears_b[1]",
+     "from": [
+      -0.11137,
+      0.388331,
+      -0.914765
+     ]
+    },
+    {
+     "add": "stubs_b[2]",
+     "on": "crosses_b[1]",
+     "from": [
+      -0.3229,
+      0.8371,
+      0.4415
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "stubs_b[3]",
+     "on": "crosses_b[1]",
+     "from": [
+      0.3229,
+      -0.8371,
+      -0.4415
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crosses_b[2]",
+     "on": "rears_b[2]",
+     "from": [
+      -0.28062,
+      -0.290614,
+      -0.914765
+     ]
+    },
+    {
+     "add": "stubs_b[4]",
+     "on": "crosses_b[2]",
+     "from": [
+      -0.616,
+      -0.6335,
+      0.4682
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "stubs_b[5]",
+     "on": "crosses_b[2]",
+     "from": [
+      0.616,
+      0.6335,
+      -0.4682
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Așază cilindrii în furci",
+   "note": "Fiecare picior are circa 5 kg. O persoană îl sprijină, cealaltă împinge axul uns prin furcă și cruce și pune ambele siguranțe. Leagă picioarele cu o chingă, ca să nu cadă.",
+   "moves": [
+    {
+     "add": "crosses_a[0]",
+     "on": "low_forks_a[0]",
+     "from": "+z"
+    },
+    {
+     "add": "low_pins_a[0]",
+     "on": "low_forks_a[0]",
+     "from": [
+      -0.6346,
+      -0.4999,
+      0
+     ]
+    },
+    {
+     "add": "crosses_a[1]",
+     "on": "low_forks_a[1]",
+     "from": "+z"
+    },
+    {
+     "add": "low_pins_a[1]",
+     "on": "low_forks_a[1]",
+     "from": [
+      0.7502,
+      -0.2998,
+      0
+     ]
+    },
+    {
+     "add": "crosses_a[2]",
+     "on": "low_forks_a[2]",
+     "from": "+z"
+    },
+    {
+     "add": "low_pins_a[2]",
+     "on": "low_forks_a[2]",
+     "from": [
+      -0.1156,
+      0.7996,
+      0
+     ]
+    },
+    {
+     "add": "crosses_b[0]",
+     "on": "low_forks_b[0]",
+     "from": "+z"
+    },
+    {
+     "add": "low_pins_b[0]",
+     "on": "low_forks_b[0]",
+     "from": [
+      -0.1437,
+      0.795,
+      0
+     ]
+    },
+    {
+     "add": "crosses_b[1]",
+     "on": "low_forks_b[1]",
+     "from": "+z"
+    },
+    {
+     "add": "low_pins_b[1]",
+     "on": "low_forks_b[1]",
+     "from": [
+      -0.6168,
+      -0.5218,
+      0
+     ]
+    },
+    {
+     "add": "crosses_b[2]",
+     "on": "low_forks_b[2]",
+     "from": "+z"
+    },
+    {
+     "add": "low_pins_b[2]",
+     "on": "low_forks_b[2]",
+     "from": [
+      0.7603,
+      -0.2732,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prinde furcile sub platformă",
+   "note": "Lucrează pe banc. Folosește furcile filetate, șuruburi M8 × 25 și blocant de filet. Strânge la circa 20 N·m.",
+   "moves": [
+    {
+     "add": [
+      "high_forks_a",
+      "high_forks_b"
+     ],
+     "on": "platform",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "high_bolts_a",
+      "high_bolts_b"
+     ],
+     "on": "platform",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Coboară platforma pe cilindri",
+   "note": "Pune patru inele M8 în găurile flanșei și ține platforma în macara, nu în mâini. Adu toți cilindrii la mijlocul cursei și ghidează fiecare cap de tijă în furca lui.",
+   "moves": [
+    {
+     "add": "platform",
+     "on": "rod_ends_a",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Pune cele șase axe de sus",
+   "note": "Unge axele și pune ambele siguranțe. Slăbește macaraua abia după ce toate cele șase sunt asigurate.",
+   "moves": [
+    {
+     "add": "high_pins_a[0]",
+     "on": "high_forks_a[0]",
+     "from": [
+      -0.8483,
+      0.1834,
+      0
+     ]
+    },
+    {
+     "add": "high_pins_a[1]",
+     "on": "high_forks_a[1]",
+     "from": [
+      0.1986,
+      -0.6474,
+      0
+     ]
+    },
+    {
+     "add": "high_pins_a[2]",
+     "on": "high_forks_a[2]",
+     "from": [
+      0.4673,
+      0.6502,
+      0
+     ]
+    },
+    {
+     "add": "high_pins_b[0]",
+     "on": "high_forks_b[0]",
+     "from": [
+      0.4471,
+      0.6684,
+      0
+     ]
+    },
+    {
+     "add": "high_pins_b[1]",
+     "on": "high_forks_b[1]",
+     "from": [
+      -0.8523,
+      0.1552,
+      0
+     ]
+    },
+    {
+     "add": "high_pins_b[2]",
+     "on": "high_forks_b[2]",
+     "from": [
+      0.2224,
+      -0.6377,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Montează flanșa și cubul",
+   "note": "Prinde întâi cubul pe flanșă, de dedesubt, cu patru șuruburi M8 × 20. Apoi fixează flanșa cu șuruburi M8 × 30, la circa 20 N·m.",
+   "moves": [
+    {
+     "add": "cube",
+     "on": "flange",
+     "from": "+z"
+    },
+    {
+     "add": "flange",
+     "on": "platform",
+     "from": "+z"
+    },
+    {
+     "add": "flange_bolts",
+     "on": "flange",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Ridică cei trei stâlpi",
+   "note": "Prinde colțarele cu șuruburi M8 × 16 în placă și cu șuruburi și piulițe de canal în stâlpi. Verifică verticala.",
+   "moves": [
+    {
+     "add": "feet",
+     "on": "bed",
+     "from": "+z"
+    },
+    {
+     "add": "foot_bolts",
+     "on": "feet",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "posts",
+     "on": "bed",
+     "from": "+z"
+    },
+    {
+     "add": "foot_wall_bolts[0]",
+     "on": "feet[0]",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "foot_wall_bolts[1]",
+     "on": "feet[1]",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "foot_wall_bolts[2]",
+     "on": "feet[2]",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "foot_wall_bolts[3]",
+     "on": "feet[3]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "foot_wall_bolts[4]",
+     "on": "feet[4]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "foot_wall_bolts[5]",
+     "on": "feet[5]",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Montează traversele de jos",
+   "note": "Folosește conectori de profil, apoi prinde traversele de placă prin cele patru colțare. Nu strânge definitiv până nu intră panourile.",
+   "moves": [
+    {
+     "add": "low_rails",
+     "on": "posts",
+     "from": "+z"
+    },
+    {
+     "add": "rail_feet",
+     "on": "bed",
+     "from": "+z"
+    },
+    {
+     "add": "rail_foot_bolts",
+     "on": "rail_feet",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "rail_wall_bolts[0]",
+     "on": "rail_feet[0]",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "rail_wall_bolts[1]",
+     "on": "rail_feet[1]",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "rail_wall_bolts[2]",
+     "on": "rail_feet[2]",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "rail_wall_bolts[3]",
+     "on": "rail_feet[3]",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "mid_posts",
+     "on": "low_rails",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Glisează cele patru panouri",
+   "note": "Pune garnitura pe margini, scoate folia de lângă canal și coboară panoul de sus, în doi.",
+   "moves": [
+    {
+     "add": "panes",
+     "on": "mid_posts",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Montează opritoarele și interblocările de jos",
+   "note": "Opritoarele țin ușile să nu intre în incintă. Interblocările stau culcate, pe suporturi. Folosește șuruburi care nu se scot cu scule obișnuite și nu strânge definitiv până la reglajul ușilor.",
+   "moves": [
+    {
+     "add": "door_stops",
+     "on": "bed",
+     "from": "+z"
+    },
+    {
+     "add": "stop_bolts",
+     "on": "door_stops",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "lock_bases",
+     "on": "bed",
+     "from": "+z"
+    },
+    {
+     "add": "low_locks",
+     "on": "lock_bases",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Montează grinzile din față",
+   "note": "Fiecare are circa 9 kg. Ține colțul liber din față pe un suport până când plăcile de colț sunt strânse. Unește cele două grinzi cu colțarele din interior.",
+   "moves": [
+    {
+     "add": "front_rail",
+     "on": "posts",
+     "from": "+z"
+    },
+    {
+     "add": "top_rails[2]",
+     "on": "posts",
+     "from": "+z"
+    },
+    {
+     "add": "corner_angles",
+     "on": "front_rail",
+     "from": "+y"
+    },
+    {
+     "add": "corner_bolts_a",
+     "on": "corner_angles",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "corner_bolts_b",
+     "on": "corner_angles",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Prinde interblocările de sus",
+   "note": "Una pe grinda din față, una pe cea din dreapta. Folosește șuruburi care nu se scot cu scule obișnuite. Reglajul fin urmează după montarea ușilor.",
+   "moves": [
+    {
+     "add": "locks[0]",
+     "on": "front_rail",
+     "from": "+y"
+    },
+    {
+     "add": "locks[1]",
+     "on": "top_rails[2]",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Montează grinzile din spate",
+   "note": "Verifică diagonalele, apoi strânge toți conectorii.",
+   "moves": [
+    {
+     "add": [
+      "top_rails[0]",
+      "top_rails[1]"
+     ],
+     "on": "posts",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Rigidizează colțurile cu plăci",
+   "note": "Plăcile stau pe fața din afară. Șapte șuruburi M8 cu piulițe de canal pentru fiecare, strânse la circa 20 N·m. Ele țin grinzile din față, deci nu sări peste niciunul.",
+   "moves": [
+    {
+     "add": "plates_a[0]",
+     "on": "posts",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "plate_bolts_a[0]",
+      "plate_bolts_a[1]",
+      "plate_bolts_a[2]",
+      "plate_bolts_a[3]",
+      "plate_bolts_a[4]",
+      "plate_bolts_a[5]",
+      "plate_bolts_a[6]"
+     ],
+     "on": "plates_a[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "plates_a[1]",
+     "on": "posts",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "plate_bolts_a[7]",
+      "plate_bolts_a[8]",
+      "plate_bolts_a[9]",
+      "plate_bolts_a[10]",
+      "plate_bolts_a[11]",
+      "plate_bolts_a[12]",
+      "plate_bolts_a[13]"
+     ],
+     "on": "plates_a[1]",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "plates_a[2]",
+     "on": "posts",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "plate_bolts_a[14]",
+      "plate_bolts_a[15]",
+      "plate_bolts_a[16]",
+      "plate_bolts_a[17]",
+      "plate_bolts_a[18]",
+      "plate_bolts_a[19]",
+      "plate_bolts_a[20]"
+     ],
+     "on": "plates_a[2]",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "plates_b[0]",
+     "on": "posts",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "plate_bolts_b[0]",
+      "plate_bolts_b[1]",
+      "plate_bolts_b[2]",
+      "plate_bolts_b[3]",
+      "plate_bolts_b[4]",
+      "plate_bolts_b[5]",
+      "plate_bolts_b[6]"
+     ],
+     "on": "plates_b[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "plates_b[1]",
+     "on": "posts",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "plate_bolts_b[7]",
+      "plate_bolts_b[8]",
+      "plate_bolts_b[9]",
+      "plate_bolts_b[10]",
+      "plate_bolts_b[11]",
+      "plate_bolts_b[12]",
+      "plate_bolts_b[13]"
+     ],
+     "on": "plates_b[1]",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "plates_b[2]",
+     "on": "posts",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "plate_bolts_b[14]",
+      "plate_bolts_b[15]",
+      "plate_bolts_b[16]",
+      "plate_bolts_b[17]",
+      "plate_bolts_b[18]",
+      "plate_bolts_b[19]",
+      "plate_bolts_b[20]"
+     ],
+     "on": "plates_b[2]",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fixează plafonul și capacele",
+   "note": "Ridicați plafonul în doi, cu mănuși. Este menit să împiedice accesul de sus, deci nu porni robotul fără el.",
+   "moves": [
+    {
+     "add": "roof",
+     "on": "top_rails",
+     "from": "+z"
+    },
+    {
+     "add": "roof_bolts",
+     "on": "roof",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "caps",
+     "on": "posts",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Asamblează rama ușii din stânga",
+   "note": "Lucrează culcat, pe o masă curată. Fixează traversele pe montant cu conectori de profil, dar nu strânge încă definitiv.",
+   "moves": [
+    {
+     "add": "door_a.rails",
+     "on": "door_a.stiles[0]",
+     "from": [
+      0.848,
+      -0.5299,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Introdu panoul în ușa din stânga",
+   "note": "Pune garnitura de canal pe marginile panoului și împinge-l în canale. Închide rama cu al doilea montant, verifică diagonalele, apoi strânge conectorii.",
+   "moves": [
+    {
+     "add": "door_a.pane",
+     "on": "door_a.rails",
+     "from": [
+      0.848,
+      -0.5299,
+      0
+     ]
+    },
+    {
+     "add": "door_a.stiles[1]",
+     "on": "door_a.rails",
+     "from": [
+      0.848,
+      -0.5299,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Montează feroneria ușii din stânga",
+   "note": "Balamalele vin ca perechi, cu bolțul montat. Prinde mânerul, colțurile galbene și cele două chei, sus și jos, cu șuruburi și piulițe de canal M8. Cheile folosesc șuruburile producătorului.",
+   "moves": [
+    {
+     "add": [
+      "door_a.hinge",
+      "door_a.more_hinges"
+     ],
+     "on": "door_a.stiles[0]",
+     "from": [
+      -0.5299,
+      -0.848,
+      0
+     ]
+    },
+    {
+     "add": "door_a.grip",
+     "on": "door_a.stiles[1]",
+     "from": [
+      -0.5299,
+      -0.848,
+      0
+     ]
+    },
+    {
+     "add": "door_a.corners",
+     "on": "door_a.stiles[1]",
+     "from": [
+      -0.5299,
+      -0.848,
+      0
+     ]
+    },
+    {
+     "add": "door_a.key",
+     "on": "door_a.rails",
+     "from": [
+      0.5299,
+      0.848,
+      0
+     ]
+    },
+    {
+     "add": "door_a.low_key",
+     "on": "door_a.rails",
+     "from": [
+      0.5299,
+      0.848,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Asamblează rama ușii din dreapta",
+   "note": "Lucrează culcat, pe o masă curată. Fixează traversele pe montant cu conectori de profil, dar nu strânge încă definitiv.",
+   "moves": [
+    {
+     "add": "door_b.rails",
+     "on": "door_b.stiles[0]",
+     "from": [
+      0.5299,
+      -0.848,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Introdu panoul în ușa din dreapta",
+   "note": "Pune garnitura de canal pe marginile panoului și împinge-l în canale. Închide rama cu al doilea montant, verifică diagonalele, apoi strânge conectorii.",
+   "moves": [
+    {
+     "add": "door_b.pane",
+     "on": "door_b.rails",
+     "from": [
+      0.5299,
+      -0.848,
+      0
+     ]
+    },
+    {
+     "add": "door_b.stiles[1]",
+     "on": "door_b.rails",
+     "from": [
+      0.5299,
+      -0.848,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Montează feroneria ușii din dreapta",
+   "note": "Balamalele vin ca perechi, cu bolțul montat. Prinde mânerul, colțurile galbene și cele două chei, sus și jos, cu șuruburi și piulițe de canal M8. Cheile folosesc șuruburile producătorului.",
+   "moves": [
+    {
+     "add": [
+      "door_b.hinge",
+      "door_b.more_hinges"
+     ],
+     "on": "door_b.stiles[0]",
+     "from": [
+      0.848,
+      0.5299,
+      0
+     ]
+    },
+    {
+     "add": "door_b.grip",
+     "on": "door_b.stiles[1]",
+     "from": [
+      0.848,
+      0.5299,
+      0
+     ]
+    },
+    {
+     "add": "door_b.corners",
+     "on": "door_b.stiles[1]",
+     "from": [
+      0.848,
+      0.5299,
+      0
+     ]
+    },
+    {
+     "add": "door_b.key",
+     "on": "door_b.rails",
+     "from": [
+      -0.848,
+      -0.5299,
+      0
+     ]
+    },
+    {
+     "add": "door_b.low_key",
+     "on": "door_b.rails",
+     "from": [
+      -0.848,
+      -0.5299,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Montează ușile pe stâlpi",
+   "note": "O ușă are peste 20 kg: unul o ține, altul prinde balamalele. Reglează-le până când se închid fără să atingă nimic, iar cheile de sus și de jos intră în interblocări în toleranța din manual.",
+   "moves": [
+    {
+     "add": "hinges_a",
+     "on": "door_a.hinge",
+     "from": "-y"
+    },
+    {
+     "add": "door_a.stiles[0]",
+     "on": "posts[0]",
+     "from": "-y"
+    },
+    {
+     "add": "hinges_b",
+     "on": "door_b.hinge",
+     "from": "+x"
+    },
+    {
+     "add": "door_b.stiles[0]",
+     "on": "posts[2]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Montează opririle și panoul de comandă",
+   "note": "Prinde întâi suportul pe stâlp, cu patru șuruburi M8 × 20 strânse la circa 20 N·m, apoi panoul pe suport. Butoanele roșii și panoul stau în afara incintei. Condu cablul de pe ușă peste balama, cu protecție la îndoire.",
+   "moves": [
+    {
+     "add": "stop",
+     "on": "posts[0]",
+     "from": "-y"
+    },
+    {
+     "add": "stop_b",
+     "on": "door_b.stiles[1]",
+     "from": [
+      0.848,
+      0.5299,
+      0
+     ]
+    },
+    {
+     "add": "panel_bracket",
+     "on": "posts[2]",
+     "from": "+x"
+    },
+    {
+     "add": "bracket_bolts",
+     "on": "panel_bracket",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "panel_box",
+     "on": "panel_bracket",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Cheamă electricianul pentru cablare",
+   "note": "Nu lega singur tabloul la rețea. Opririle, interblocările și eliberările din interior trebuie să taie cuplul prin STO și să închidă frânele. Placa, cadrul și ușile se leagă la împământare.",
+   "show": [
+    "panel_box",
+    "stop",
+    "stop_b",
+    "locks",
+    "low_locks",
+    "motors_a",
+    "motors_b"
+   ]
+  },
+  {
+   "title": "Blochează alimentarea înainte să intri",
+   "note": "De fiecare dată: oprește de la întrerupătorul general, pune lacătul și ia cheia la tine. Înainte de resetare, uită-te în incintă și verifică pe nume că toți sunt afară. Abia apoi scoate lacătul.",
+   "show": [
+    "bed",
+    "posts",
+    "door_a",
+    "door_b",
+    "panel_box"
+   ]
+  },
+  {
+   "title": "Testează siguranța fără mișcare",
+   "note": "Cu motoarele fără cuplu, verifică fiecare oprire și fiecare interblocare. Cu alimentarea tăiată și cu un coleg afară, deschide fiecare ușă din interior, cu butoanele roșii de sus și de jos. După resetare, robotul așteaptă o pornire separată.",
+   "show": [
+    "stop",
+    "stop_b",
+    "locks",
+    "low_locks",
+    "panel_box"
+   ]
+  },
+  {
+   "title": "Fă prima mișcare încet",
+   "note": "Nimeni în incintă, ușile închise, viteză minimă, fără sarcină, cu o mână pe oprirea din afară. Limitează mișcarea la ±80 mm lateral, ±58 mm vertical și ±12° pe rotație, împărțite între axe. Verifică și că o poziție de peste 14° la un cap de tijă e respinsă.",
+   "show": [
+    "bodies_a",
+    "bodies_b",
+    "rods_a",
+    "rods_b",
+    "platform"
+   ]
+  },
+  {
+   "title": "Testează frânele sub sarcină",
+   "note": "Inginerul stabilește testul și limita. Fixează sarcina maximă, închide ușile, adu platforma la mijloc și oprește, apoi taie alimentarea. Platforma trebuie să rămână pe loc. Dacă o frână alunecă, nu folosi mașina. Repetă periodic.",
+   "show": [
+    "motors_a",
+    "motors_b",
+    "bodies_a",
+    "bodies_b",
+    "platform"
+   ]
+  },
+  {
+   "title": "Pune și fixează sarcina",
+   "note": "Cu alimentarea blocată și platforma coborâtă complet. Cu mâna, cel mult 5 kg; peste atât, doar cu metoda aleasă de inginer. Prinde orice obiect cu șuruburi în flanșă sau în cub, niciodată liber.",
+   "show": [
+    "platform",
+    "flange",
+    "cube"
+   ]
+  },
+  {
+   "title": "Verifică din nou toate șuruburile",
+   "note": "Blochează alimentarea cu lacătul. Coboară întâi platforma complet sau pune cei trei popici sub ea; nu te baza doar pe frâne. Controlează strângerea, siguranțele axelor și cablurile după prima oră și apoi periodic.",
+   "show": [
+    "low_bolts_a",
+    "low_bolts_b",
+    "high_bolts_a",
+    "high_bolts_b",
+    "low_pins_a",
+    "high_pins_a"
+   ]
+  }
+ ],
+ "flexible": [
+  "balls_a",
+  "balls_b",
+  "low_pins_a",
+  "low_pins_b",
+  "high_pins_a",
+  "high_pins_b"
+ ]
+}

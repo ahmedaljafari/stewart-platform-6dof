@@ -1,0 +1,16 @@
+partdown 2
+part "Șurub cu umăr" {
+  bought
+  material "1018 steel"
+  color "#d5d9dd"
+  designation "Șurub cu umăr M10, umăr d12 x 14,5"
+  sketch thread_plan on xy(-8) { outline = circle(d: 10) }
+  shank = extrude(thread_plan, 8)
+  sketch shoulder_plan on xy { outline = circle(d: 12) }
+  shoulder = extrude(shoulder_plan, 14.6)
+  sketch head_plan on xy(14.6) { outline = circle(d: 20) }
+  head = extrude(head_plan, 6)
+  sketch key_plan on head.top { key = ngon(6, across: 6) }
+  key = cut(key_plan, depth: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Oprire de urgență" {
+  bought
+  material "PA12"
+  color "#f0c020"
+  mass 200 g
+  designation "Buton oprire de urgență cu blocare, 2 contacte NC, cutie galbenă"
+  sketch box_plan on xz { outline = rect(44, 80, corner: 5) }
+  box = extrude(box_plan, 42)
+  box_rim = chamfer(edges(box.front, box.sides), 2)
+  sketch neck_plan on box.front { neck = circle(d: 24) }
+  neck = extrude(neck_plan, 8)
+  sketch cap_plan on neck.end { cap = circle(d: 40) }
+  cap = extrude(cap_plan, 16)
+  cap_rim = fillet(edges(cap.end, cap.sides), 5)
+  color cap + cap_rim "#d3272c"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "Placa mașinii" {
+  material "1018 steel"
+  color "#666b72"
+  made by laser then thread
+  or made by waterjet, material "1018 steel"
+  param side: length = 1480 in 1470..1600 "Latura"
+  sketch plan on xy { outline = rect(side, side, corner: 12) }
+  plate = extrude(plan, 12)
+  // The robot stands turned, with a pair of legs toward the open corner.
+  let s = 1 / sqrt(2)
+  let turned = formula(p, is: [(p[0] - p[1]) * s, (p[0] + p[1]) * s])
+  let third = formula(p, k, is: [p[0] * cos(k * 120 deg) - p[1] * sin(k * 120 deg), p[0] * sin(k * 120 deg) + p[1] * cos(k * 120 deg)])
+  let q = [[0, -375], [190, -215], [-190, -215]]
+  robot_taps = hole(plate.top, at: [turned(q[0]), turned(q[1]), turned(q[2]), turned(third(q[0], 1)), turned(third(q[1], 1)), turned(third(q[2], 1)), turned(third(q[0], 2)), turned(third(q[1], 2)), turned(third(q[2], 2))], thread: "M12")
+  // why: anchor heads under a door would stop it from closing, so on the door sides they stand inside.
+  anchors = hole(plate.top, at: [[-712, -330], [-712, 330], [585, -330], [585, 330], [-330, 712], [330, 712], [-330, -585], [330, -585]], d: 14)
+  foot_taps = hole(plate.top, at: [[-650, -701], [-701, -650], [-701, 650], [-650, 701], [650, 701], [701, 650], [250, -598], [598, -250], [438, -607.5], [506, -607.5], [607.5, -438], [607.5, -506], [-330, 599], [330, 599], [-599, -330], [-599, 330]], thread: "M8")
+  // why: four threads for hoist rings, so the plate comes down from a crane with nobody holding its edge.
+  lift_taps = hole(plate.top, at: [[-520, -520], [-520, 520], [520, -520], [520, 520]], thread: "M12")
+  frame floor = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame robot = place(origin: [0, 0, 12], z: [0, 0, 1], x: [1, 1, 0])
+  frame anchor_seats = axis(anchors, at: plate.top)
+  frame foot_seats = axis(foot_taps, at: plate.top)
+}

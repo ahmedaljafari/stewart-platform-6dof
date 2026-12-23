@@ -1,0 +1,17 @@
+partdown 2
+part "Cruce cardanică" {
+  material "1018 steel"
+  color "#a8aeb4"
+  made by machine then drill
+  or made by machine, material "7075-T6"
+  // 31 wide, for the 32 mm opening of an ISO 15552 size 50 rear clevis.
+  sketch plan on xy(-12) { outline = rect(28, 31, corner: 4) }
+  block = extrude(plan, 24)
+  bore = hole(block.right, at: [0, 0], d: 12)
+  // The second axis uses two short shoulder screws, so it can cross the first.
+  stub_back = hole(block.back, at: [0, 0], thread: "M10", depth: 8.5)
+  stub_front = hole(block.front, at: [0, 0], thread: "M10", depth: 8.5)
+  frame pin1 = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame pin2 = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame stub_seats = spin(place(origin: [0, 15.5, 0], z: [0, 1, 0], x: [0, 0, 1]), count: 2, about: z)
+}

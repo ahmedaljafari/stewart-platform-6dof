@@ -1,0 +1,10 @@
+partdown 2
+part "Cheie de interblocare" {
+  bought
+  material "304 stainless"
+  color "#c9ced3"
+  designation ""
+  sketch plan on xz { outline = rect(42, 40, corner: 4) }
+  key = extrude(plan, 26)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

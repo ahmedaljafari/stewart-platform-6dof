@@ -1,0 +1,11 @@
+partdown 2
+part "Suport de interblocare" {
+  material "6061-T6"
+  color "#aeb4ba"
+  made by saw then drill
+  or made by machine, material "1018 steel"
+  sketch plan on xy { outline = rect(90, 38, center: [0, -19], corner: 3) }
+  block = extrude(plan, 11.5)
+  screws = hole(block.top, at: [[-34, -19], [34, -19]], d: 9)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Furcă spate CB50" {
+  bought
+  material "1018 steel"
+  color "#9da3a9"
+  designation "Furcă spate ISO 15552 CB, mărimea 50, cu șuruburi"
+  // 32 inside, 60 outside, pin 12, and 27 from the pin to the cylinder: the standard's sizes.
+  sketch flange_plan on xy(16) { outline = rect(65, 65, corner: 8) }
+  flange = extrude(flange_plan, 11)
+  sketch fork_plan on xz(-16) { ear = slot(from: [0, 0], to: [0, 14], width: 24) }
+  fork_back = extrude(fork_plan, 14, down: true)
+  fork_front = mirror(fork_back, across: xz)
+  frame bore_end = place(origin: [0, 30, 0], z: [0, 1, 0])
+  bore = hole(bore_end, at: [0, 0], d: 12)
+  sketch screw_plan on xy(16) { heads = repeat(circle(d: 12), at: grid(center: [0, 0], count: [2, 2], step: [46.5, 46.5])) }
+  heads = extrude(screw_plan, 5, down: true)
+  frame axis_line = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Profil 45x45" {
+  bought
+  material "6061-T6"
+  color "#c5cace"
+  designation "Profil aluminiu 45x45 canal 10, L = {length}, cu conectori de capăt"
+  param length: length = 1200 in 100..1500 "Lungime"
+  sketch plan on xy {
+    notch = polygon([[-5, 23], [-5, 18], [-10, 18], [-10, 14.5], [-5, 9.5], [5, 9.5], [10, 14.5], [10, 18], [5, 18], [5, 23]])
+    pocket = rect(6, 6, center: [17, 17])
+    outline = rect(45, 45, corner: 2) - spin(notch, count: 4) - spin(pocket, count: 4) - circle(d: 10)
+  }
+  bar = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Interblocare ușă" {
+  bought
+  material "PA12"
+  color "#f0c020"
+  mass 500 g
+  designation "Interblocare codată cu blocarea ușii, PL e, cu eliberare de urgență din interior și deblocare doar la oprire confirmată"
+  sketch plan on xz { outline = rect(42, 90, corner: 5) }
+  box = extrude(plan, 38)
+  rim = chamfer(edges(box.front, box.sides), 2)
+  sketch window_plan on box.front { window = rect(20, 30, center: [0, 15], corner: 3) }
+  window = extrude(window_plan, 1)
+  color window "#4e5157"
+  // why: somebody shut inside must be able to open the door without a key or power.
+  sketch release_plan on box.front { release = circle(d: 28, center: [0, -24]) }
+  release = extrude(release_plan, 12)
+  color release "#d3272c"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

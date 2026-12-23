@@ -1,0 +1,20 @@
+partdown 2
+part "Lanț port-cablu" {
+  bought
+  material "PA12"
+  color "#54575c"
+  designation "Lanț port-cablu 20x30, rază 38"
+  let links = plot(k, from: -5, to: 2, count: 8, at: [k * 17, 9])
+  let links_up = plot(k, from: -3, to: 2, count: 6, at: [k * 17, 85])
+  let bend_links = plot(a, from: -62, to: 62, count: 6, at: [43 + 38 * cos(a * 1 deg), 47 + 38 * sin(a * 1 deg)])
+  sketch side_plan on xz {
+    band = stroke([-100, 9], line([43, 9]), arc([43, 85], through: [81, 47]), line([-65, 85]), width: 18)
+    gaps = repeat(rect(8, 7, corner: 1), at: links) + repeat(rect(8, 7, corner: 1), at: links_up) + repeat(circle(d: 8), at: bend_links)
+    outline = band - gaps
+  }
+  chain = extrude(side_plan, 32, both: true)
+  // The lower end is screwed to the base plate.
+  sketch foot_plan on xy { foot = rect(34, 44, center: [-100, 0], corner: 4) }
+  foot = extrude(foot_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

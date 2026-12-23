@@ -1,0 +1,17 @@
+partdown 2
+part "Jumătate de balama" {
+  bought
+  material "1018 steel"
+  color "#54575c"
+  designation "Balama 45, cu bolț nedetașabil (o jumătate)"
+  sketch plate_plan on xy(-30) { outline = rect(38, 5, center: [22, 4.5]) }
+  plate = extrude(plate_plan, 60)
+  sketch knuckle_plan on xy(0.2) { outline = circle(d: 14) + rect(10, 5, center: [5, 4.5]) }
+  knuckle = extrude(knuckle_plan, 29.8)
+  sketch gap_plan on xy(-30) { gap = circle(d: 15) }
+  gap = cut(gap_plan, depth: 30.1, from: -30.1)
+  screws = hole(plate.front, at: [[25, -18], [25, 18]], d: 9)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame screw_seats = axis(screws, at: plate.front)
+}

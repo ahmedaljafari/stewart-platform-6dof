@@ -1,0 +1,19 @@
+partdown 2
+part "Suport pentru panoul de comandă" {
+  material "1018 steel" (density: 0.00786 g/mm3, modulus: 205000 MPa, yield: 235 MPa)
+  color "#4e5157"
+  made by laser
+  or made by waterjet, material "1018 steel"
+  param thick: length = 10 in 8..12 "Grosime"
+  // Back on the plane x = 0. The tall end bolts to the post, the wide end carries the box.
+  sketch plan on yz {
+    outline = polygon([[-20, -140], [20, -140], [20, -78], [190, -78], [190, 78], [20, 78], [20, 140], [-20, 140]], corner: 6)
+  }
+  plate = extrude(plan, thick)
+  // why: two screws above the box and two below stop it turning when the stop button is hit.
+  post_screws = hole(plate.end, at: [[thick, 0, -122], [thick, 0, -96], [thick, 0, 96], [thick, 0, 122]], d: 9)
+  box_screws = hole(plate.end, at: [[thick, 40, -55], [thick, 40, 55], [thick, 165, -55], [thick, 165, 55]], d: 5.5)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame box_seat = place(origin: [thick, 95, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(post_screws, at: plate.end)
+}

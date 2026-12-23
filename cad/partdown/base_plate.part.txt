@@ -1,0 +1,58 @@
+partdown 2
+part "Placă de bază" {
+  material "6061-T6"
+  color "#777d84"
+  made by machine then drill
+  or made by waterjet then machine, material "1018 steel"
+  designation "Placă aluminiu 25 mm, eloxată închis"
+
+  param joint_r: length = 340 in 320..360 "Raza articulațiilor de jos"
+  param joint_gap: length = 65 in 62..80 "Distanța de la axă la articulație"
+  param top_r: length = 230 in 200..250 "Raza articulațiilor de sus"
+  param top_gap: length = 50 in 45..60 "Distanța de la axă sus"
+  param home: length = 480 in 470..490 "Înălțimea între articulații"
+  param thick: length = 25 in 20..30 "Grosime"
+
+  // The leg to the right of the front corner, from its lower to its upper joint. The other five are copies.
+  let tx = top_r * cos(30 deg) - top_gap / 2
+  let ty = -top_r / 2 - top_gap * cos(30 deg)
+  let dx = tx - joint_gap
+  let dy = ty + joint_r
+  let run = sqrt(dx * dx + dy * dy)
+  let leg = sqrt(run * run + home * home)
+  let lean = atan2(run, home)
+  // The direction of the first joint pin, level and square to the leg.
+  let px = dy / run
+  let py = -dx / run
+
+  let edge_r = joint_r + 55
+  let c = cos(30 deg)
+  let outline_points = [[-130, -edge_r], [130, -edge_r], [edge_r * c + 65, -edge_r / 2 * -1 - 130 * c], [edge_r * c - 65, edge_r / 2 + 130 * c], [-edge_r * c + 65, edge_r / 2 + 130 * c], [-edge_r * c - 65, edge_r / 2 - 130 * c]]
+  // Six-sided plate with one short side in front of each pair of legs.
+  sketch plan on xy {
+    plate = polygon(outline_points, corner: 14)
+    window = polygon([[0, -165], [143, 82.5], [-143, 82.5]], corner: 45)
+    outline = plate - window
+  }
+  plate = extrude(plan, thick)
+  // A bevel takes off the sharp upper rim.
+  rim = chamfer(edges(plate.top, plate.sides), 2)
+
+  let spots = [[40, 18], [40, -18], [-40, 18], [-40, -18]]
+  let hole_a = formula(u, v, is: [joint_gap + px * u - py * v, -joint_r + py * u + px * v])
+  let hole_b = formula(u, v, is: [-joint_gap - px * u + py * v, -joint_r + py * u + px * v])
+  // Threads for the joint brackets, four for each leg.
+  bracket_taps = hole(plate.top, at: [hole_a(40, 18), hole_a(40, -18), hole_a(-40, 18), hole_a(-40, -18), hole_b(40, 18), hole_b(40, -18), hole_b(-40, 18), hole_b(-40, -18)], thread: "M8", depth: 22)
+  more_bracket_taps = spin(bracket_taps, count: 3, about: z)
+  // Screws that hold the plate down on the machine bed.
+  bed_screws = hole(plate.top, at: [[0, -375], [190, -215], [-190, -215]], d: 13.5, counterbore_d: 20, counterbore_depth: 13)
+  more_bed_screws = spin(bed_screws, count: 3, about: z)
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame legs_a = spin(place(origin: [joint_gap, -joint_r, thick], z: [0, 0, 1], x: [px, py, 0]), count: 3, about: z)
+  frame legs_b = spin(place(origin: [-joint_gap, -joint_r, thick], z: [0, 0, 1], x: [-px, py, 0]), count: 3, about: z)
+  frame bed_seats = spin(place(origin: [0, -375, thick - 13], z: [0, 0, 1]), count: 3, about: z)
+  frame bed_seats_b = spin(place(origin: [190, -215, thick - 13], z: [0, 0, 1]), count: 3, about: z)
+  frame bed_seats_c = spin(place(origin: [-190, -215, thick - 13], z: [0, 0, 1]), count: 3, about: z)
+  frame chains = spin(place(origin: [205, 118, thick], z: [0, 0, 1], x: [-0.5, 0.866, 0]), count: 3, about: z)
+}

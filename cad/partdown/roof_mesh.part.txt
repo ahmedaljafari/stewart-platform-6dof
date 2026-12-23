@@ -1,0 +1,17 @@
+partdown 2
+part "Plafon perforat" {
+  material "1018 steel"
+  color "#9ba1a7"
+  made by laser then coat
+  or made by waterjet, material "6061-T6"
+  // why: an open top would let someone reach the moving robot from above.
+  sketch plan on xy {
+    corner_gap = rect(47, 47, center: [650, 650])
+    holes = repeat(rect(38, 38), at: grid(center: [0, 0], count: [28, 28], step: [43, 43]))
+    outline = rect(1345, 1345, corner: 3) - spin(corner_gap, count: 4) - holes
+  }
+  sheet = extrude(plan, 2)
+  screws = hole(sheet.top, at: [[-420, 650], [0, 650], [420, 650], [-420, -650], [0, -650], [420, -650], [650, -420], [650, 0], [650, 420], [-650, -420], [-650, 0], [-650, 420]], d: 9)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_seats = axis(screws, at: sheet.top)
+}

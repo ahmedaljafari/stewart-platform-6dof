@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stewart platform lesson</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#222426);--ink:light-dark(#17181a,#f4f4f2);--soft:light-dark(#efefec,#303336);--sig:light-dark(#ffd21f,#e2b500);--on:#17181a;--red:light-dark(#c8102e,#ff7a85);--line:light-dark(#c9c9c4,#54585c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4vw,42px)}h3{font-size:24px}
+p{margin:0 0 14px;max-width:68ch}
+.sig{background:var(--sig);color:var(--on)}.soft{background:var(--soft)}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+#rob{display:block;width:100%;height:clamp(300px,46vw,520px);touch-action:pan-y;cursor:grab}
+.ctl label{display:grid;grid-template-columns:8.2em minmax(0,1fr) 4.6em;gap:10px;align-items:center;min-height:44px;font-weight:500}
+output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#17181a;font-size:16px}
+.soft input[type=range]{accent-color:auto}
+button{font:700 16px Barlow,Arial,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;cursor:pointer}
+button:hover{background:#17181a;color:#fff}:focus-visible{outline:3px solid #0a5bd3;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.leg{display:grid;grid-template-columns:5.6em minmax(0,1fr) 5.4em;gap:10px;align-items:center;font-variant-numeric:tabular-nums;line-height:1.7}
+.bar{position:relative;height:12px;background:#0002}.bar i{position:absolute;top:0;bottom:0;background:#17181a}.bar:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#17181a}
+#msg{font-weight:700;margin:12px 0 0;padding:10px 12px;background:#fff8;color:#17181a}#msg.bad{background:#a50d26;color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.f{font:700 clamp(24px,4.6vw,44px)/1.2 "Barlow Condensed","Arial Narrow",sans-serif;margin:8px 0 18px}
+pre{overflow-x:auto;background:#17181a;color:#f4f4f2;padding:18px;border-radius:4px;font:15px/1.5 Consolas,Menlo,monospace;margin:0}
+ol.st{list-style:none;padding:0;margin:0;display:grid;gap:0}
+ol.st li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:2px solid var(--line)}
+q{display:block;quotes:none;background:var(--soft);padding:12px 14px;margin:6px 0 0}.soft q{background:var(--bg)}
+details{border-top:2px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+b.r{color:var(--red)}
+@media(max-width:640px){.lab,.two,ol.st li{grid-template-columns:minmax(0,1fr)}.ctl label{grid-template-columns:6.6em minmax(0,1fr) 4.2em}}
+</style></head><body>
+<header class="band sig"><div class="in">
+<h1>Six legs hold a platform and move it in any direction</h1>
+<p>This is a Stewart platform. Move the sliders and watch how each movement of the platform needs a different length from each leg.</p>
+<div class="lab"><div>
+<svg id="rob" role="img" aria-label="Stewart platform with six legs, drawn in the chosen position"></svg>
+<div class="ctl"><label for="view">Turn the view<input type="range" id="view" min="-180" max="180" value="-62"><output id="view-v"></output></label></div>
+</div><div>
+<div class="ctl" id="ctl"></div>
+<div class="row"><button id="play">Move by itself</button><button id="zero">Center</button></div>
+<div id="legs"></div>
+<p id="msg" role="status"></p>
+</div></div></div></header>
+
+<section class="band"><div class="in">
+<h2>Why exactly six legs</h2>
+<div class="two"><div>
+<p>A free object in space can move in six ways: front to back (X), side to side (Y), up and down (Z), and three rotations called roll, pitch and yaw. Each one is a degree of freedom.</p>
+<p>Each leg controls a single thing: the distance between two points. To fix six degrees of freedom you need six distances, so you need six legs that get longer and shorter.</p>
+</div><div>
+<p>An ordinary robot arm is <b>serial</b>: its motors sit one after another, and each one carries the next. A Stewart platform is <b>parallel</b>: every leg connects the base directly to the platform, and they share the load.</p>
+<p>You gain stiffness and strength. You pay with a small workspace. That is why you find it in flight simulators and positioning machines, not in robots that must reach far.</p>
+</div></div></div></section>
+
+<section class="band soft"><div class="in">
+<h2>One formula gives the length of every leg</h2>
+<p class="f">L = | p + R · a − b |</p>
+<div class="two"><div>
+<p><b>b</b> is the lower joint, fixed to the base.<br><b>a</b> is the upper joint, measured from the platform's center.<br><b>p</b> is where you want the platform's center.<br><b>R</b> is the rotation you want, written as a matrix.</p>
+<p>Read it like this: rotate the upper point, move it into place, then subtract the lower point. The length of the vector that remains is the length of the leg.</p>
+</div><div>
+<h3>Leg 1, using your slider values</h3>
+<p id="ex"></p>
+<p>Going from a position to the leg lengths is called <b>inverse kinematics</b>. For a parallel robot it is the easy part. The other way, from lengths to position, is hard: it has several solutions and is usually solved numerically, by repeated guesses that get closer.</p>
+</div></div></div></section>
+
+<section class="band"><div class="in">
+<h2>The same calculation in Python</h2>
+<p>You need Python and the NumPy library. The coordinates are those of the robot above, in millimeters. Change <code>position</code> and <code>angles</code> in the last lines, then compare the result with the drawing.</p>
+<div class="row"><button id="copy">Copy the code</button></div>
+<pre id="code">import numpy as np
+
+# lower joints (base) and upper joints (from the platform's center), in mm
+B = np.array([[286.4,-194.5,87], [25.2,345.2,87], [-311.6,-150.8,87],
+              [194.5,-286.4,87], [150.8,311.6,87], [-345.2,-25.2,87]])
+A = np.array([[235.1,11.2,0], [-127.3,198.0,0], [-107.8,-209.2,0],
+              [-11.2,-235.1,0], [209.2,107.8,0], [-198.0,127.3,0]])
+HOME = np.array([0, 0, 567])           # platform center at rest
+
+def rotation(roll, pitch, yaw):
+    r, p, y = np.radians([roll, pitch, yaw])
+    Rx = np.array([[1,0,0], [0,np.cos(r),-np.sin(r)], [0,np.sin(r),np.cos(r)]])
+    Ry = np.array([[np.cos(p),0,np.sin(p)], [0,1,0], [-np.sin(p),0,np.cos(p)]])
+    Rz = np.array([[np.cos(y),-np.sin(y),0], [np.sin(y),np.cos(y),0], [0,0,1]])
+    return Rz @ Ry @ Rx
+
+def lengths(position, angles):
+    tops = HOME + np.array(position) + A @ rotation(*angles).T
+    return np.linalg.norm(tops - B, axis=1)
+
+rest = lengths([0, 0, 0], [0, 0, 0])
+position = [0, 0, 30]                  # x, y, z in mm
+angles = [0, 0, 0]                     # roll, pitch, yaw in degrees
+strokes = lengths(position, angles) - rest
+print(strokes.round(1))                # how much each leg extends</pre>
+</div></section>
+
+<section class="band sig"><div class="in">
+<h2>The formula doesn't know what the real robot can do</h2>
+<p>It gives an answer for almost any position. Your program has to check four things itself before it moves anything.</p>
+<div class="two">
+<div><h3>Leg stroke</h3><p>Here, each leg can get at most 58 mm longer or shorter than at rest.</p></div>
+<div><h3>Joint angle</h3><p>The upper joints can tilt only a little, under 15° in our design. Past that they jam or break.</p></div>
+<div><h3>Collisions</h3><p>Legs, platform and enclosure can touch even when the lengths are correct. You check this on the 3D model, in many positions.</p></div>
+<div><h3>Singularities</h3><p>In some positions the legs can no longer hold the platform in every direction, although their lengths are fine. Choose a workspace far from them.</p></div>
+</div>
+<p style="margin-top:18px">Movements share the travel. If you use half of the lift, half is left for everything else. This page uses that simple, cautious rule. It doesn't check collisions or joint angles.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>How to make your own project</h2>
+<p>Our project was made with Claude 3D Builds, by describing what we wanted in words. You can follow the same steps.</p>
+<ol class="st">
+<li><h3>Pick a robot and a purpose</h3><div>Choose something different from your classmates: a SCARA, a five-bar (5R) robot, a cable robot. Say what it must do, not just what it is called.</div></li>
+<li><h3>Ask for the model</h3><div>Open a new chat in Claude and give the details you know: size, load, how you would build it.<q>Make a 3D Builds artifact of a desktop 5R parallel robot that draws on an A5 sheet. 3D-printed parts, two stepper motors. I want Try it and Build it too.</q></div></li>
+<li><h3>Show a picture</h3><div>If you have a style in mind, attach an image. That is how we went from the desktop version to the industrial one. Check the picture too: ours seemed to show eight legs, but this robot has six.</div></li>
+<li><h3>Play with it and look for mistakes</h3><div>Try the extreme positions in Try it. In ours, the simulation showed that the doors hit the floor anchors and couldn't close.<q>Check whether any parts touch at the extreme positions, and tell me what you couldn't check.</q></div></li>
+<li><h3>Ask for a safety check</h3><div>Ours found important things: on the desktop version, the stop switch sat under moving parts. On the industrial one, the platform could drop after a stop.<q>Do a safety check of the whole design.</q></div></li>
+<li><h3>Understand it before you present it</h3><div>Keep asking until you can explain every part without help. Say clearly what is calculated, what is assumed and what hasn't been tested.<q>Explain this robot's kinematics step by step, then ask me five exam-style questions.</q></div></li>
+</ol>
+<p style="margin-top:20px"><b class="r">Before you build anything:</b> a 3D model is not a tested machine, and Claude can make mistakes. Measure the parts you buy, don't work on 230 V yourself, and have someone qualified check the design before you first power it.</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Check your understanding</h2>
+<details><summary>You raise the platform 30 mm without tilting it. Why don't the legs also extend by 30 mm?</summary><p>The legs are slanted, so only part of their direction points up. They all extend equally, by about 27.6 mm. Check it with the Up-down slider.</p></details>
+<details><summary>You turn the platform in yaw only. What do the legs do?</summary><p>Three get longer and three get shorter, alternating around the base. If they all extended equally, the platform would rise instead of turning.</p></details>
+<details><summary>What happens if you lock one leg at a fixed length?</summary><p>Five adjustable lengths remain, so five degrees of freedom. The platform still moves, but you can no longer choose all six movements separately.</p></details>
+<details><summary>Why is inverse kinematics easy here and harder for a serial arm?</summary><p>Here, the platform's position gives you both ends of every leg directly, so you calculate each length on its own. In a serial arm the joint angles depend on each other and must be found together.</p></details>
+</div></section>
+
+<script>{
+const $=i=>document.getElementById(i),D=Math.PI/180;
+const B=[[286.4,-194.5,87],[25.2,345.2,87],[-311.6,-150.8,87],[194.5,-286.4,87],[150.8,311.6,87],[-345.2,-25.2,87]];
+const A=[[235.1,11.2,0],[-127.3,198,0],[-107.8,-209.2,0],[-11.2,-235.1,0],[209.2,107.8,0],[-198,127.3,0]];
+const H=567,AX=[['x','Front-back X',80,' mm',0],['y','Sideways Y',80,' mm',0],['z','Up-down Z',58,' mm',12],['ro','Roll',12,'°',3],['pi','Pitch',12,'°',-4],['ya','Yaw',12,'°',0]];
+const n1=v=>(Math.abs(v)<.05?0:v).toFixed(1).replace('-','−'),sg=v=>(v>.05?'+':'')+n1(v);
+$('ctl').innerHTML=AX.map(([i,t,m,u,v])=>`<label for="${i}">${t}<input type="range" id="${i}" min="${-m}" max="${m}" step="0.5" value="${v}"><output id="${i}-v"></output></label>`).join('');
+const rot=(r,t,g)=>{const[a,b]=[Math.cos(r*D),Math.sin(r*D)],[c,d]=[Math.cos(t*D),Math.sin(t*D)],[e,f]=[Math.cos(g*D),Math.sin(g*D)];
+ return[[e*c,e*d*b-f*a,e*d*a+f*b],[f*c,f*d*b+e*a,f*d*a-e*b],[-d,c*b,c*a]]};
+const solve=p=>{const R=rot(p[3],p[4],p[5]),c=[p[0],p[1],H+p[2]],w=a=>R.map((r,k)=>r[0]*a[0]+r[1]*a[1]+r[2]*a[2]+c[k]);
+ const T=A.map(w);return{w,T,L:T.map((t,i)=>Math.hypot(...t.map((v,k)=>v-B[i][k])))}};
+const L0=solve([0,0,0,0,0,0]).L,ang=q=>Math.atan2(q[1],q[0]),ring=q=>[...q].sort((a,b)=>ang(a)-ang(b));
+const grow=(q,k)=>q.map(v=>[v[0]*k,v[1]*k,v[2]]);
+function draw(){
+ const p=AX.map(a=>+$(a[0]).value),s=solve(p),d=s.L.map((l,i)=>l-L0[i]),use=p.reduce((t,v,i)=>t+Math.abs(v)/AX[i][2],0),bad=use>1.0001||d.some(v=>Math.abs(v)>58);
+ AX.forEach((a,i)=>$(a[0]+'-v').textContent=n1(p[i])+a[3]);$('view-v').textContent=$('view').value+'°';
+ $('legs').innerHTML=d.map((v,i)=>{const w=Math.min(50,Math.abs(v)/58*50);return`<div class="leg"><span>Leg ${i+1}</span><div class="bar"><i style="width:${w}%;left:${v<0?50-w:50}%"></i></div><b style="text-align:right">${sg(v)} mm</b></div>`}).join('');
+ $('msg').className=bad?'bad':'';$('msg').textContent=bad?'Too much at once: the program should reject this position.':`Allowed. You are using ${Math.round(use*100)}% of the shared travel.`;
+ const q=s.T[0].map((v,k)=>v-B[0][k]);
+ $('ex').textContent=`The vector from the lower to the upper joint is (${q.map(n1).join(', ')}) mm. Its length is ${n1(s.L[0])} mm. At rest it is ${n1(L0[0])} mm, so the motor must ${Math.abs(d[0])<.05?'stay still':d[0]>0?'extend the leg by '+n1(d[0])+' mm':'shorten the leg by '+n1(-d[0])+' mm'}.`;
+ const S=$('rob'),W=S.clientWidth||600,Ht=S.clientHeight||440,k=Math.min(W/900,Ht/840),z=$('view').value*D,el=20*D,ca=Math.cos(z),sa=Math.sin(z);
+ const pr=v=>{const x=v[0]*ca-v[1]*sa,y=v[0]*sa+v[1]*ca;return[W/2+x*k,Ht/2+(-(v[2]-330)*Math.cos(el)+-y*Math.sin(el))*k,y]};
+ const poly=(q,f,o='')=>`<polygon points="${q.map(v=>pr(v).slice(0,2).map(c=>c.toFixed(1))).join(' ')}" fill="${f}" ${o}/>`;
+ const plate=(q,up,top,side)=>{const lo=q.map(v=>v.map((c,i)=>c-up[i])),n=q.length;return poly(lo,side)+q.map((v,i)=>poly([v,q[(i+1)%n],lo[(i+1)%n],lo[i]],side)).join('')+poly(q,top,'stroke="#17181a" stroke-width="1.5" stroke-linejoin="round"')};
+ const ln=(a,b,c,w)=>{const m=pr(a),n=pr(b);return`<line x1="${m[0]}" y1="${m[1]}" x2="${n[0]}" y2="${n[1]}" stroke="${c}" stroke-width="${w*k}" stroke-linecap="round"/>`};
+ const dot=(v,r,c)=>{const m=pr(v);return`<circle cx="${m[0]}" cy="${m[1]}" r="${r*k}" fill="${c}"/>`};
+ const base=grow(ring(B),1.2).map(v=>[v[0],v[1],50]),leg=B.map((b,i)=>{const t=s.T[i],u=b.map((v,j)=>v+(t[j]-v)*330/L0[i]*L0[i]/s.L[i]),g=b.map((v,j)=>v+(t[j]-v)*.09);
+  const m=pr(b.map((v,j)=>v+(t[j]-v)*.3));return{y:pr(b)[2]+pr(t)[2],h:ln(b,[b[0],b[1],50],'#17181a',34)+ln(b,t,'#17181a',26)+ln(b,t,'#fff',18)+ln(g,u,'#17181a',56)+ln(g,u,'#5b6066',46)+dot(b,24,'#17181a')+dot(t,20,'#17181a')+`<text x="${m[0]}" y="${m[1]+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${i+1}</text>`}}).sort((a,b)=>b.y-a.y);
+ const nz=s.w([0,0,1]).map((v,j)=>v-s.w([0,0,0])[j]),top=grow(ring(A),1.16).map(v=>s.w([v[0],v[1],34])),c0=s.w([0,0,34]);
+ S.innerHTML=poly(base.map(v=>[v[0]*1.12,v[1]*1.12,0]),'#0002')+plate(base,[0,0,34],'#3a3e42','#17181a')+leg.map(l=>l.h).join('')+plate(top,nz.map(v=>v*26),bad?'#e4576b':'#fff','#17181a')+ln(c0,s.w([0,0,150]),'#a50d26',9)+dot(s.w([0,0,150]),15,'#a50d26');
+}
+let run=0,t0=0;const set=p=>AX.forEach((a,i)=>$(a[0]).value=p[i]);
+const stop=()=>{run=0;$('play').textContent='Move by itself'};
+const tick=t=>{if(!run)return;t0=t0||t;const s=(t-t0)/1000,g=Math.min(1,s/2);set(AX.map((a,i)=>a[2]*[.12,.12,.2,.2,.2,.12][i]*g*Math.sin(s*[.9,1.1,.7,1.3,1,.8][i])));draw();requestAnimationFrame(tick)};
+$('play').addEventListener('click',()=>{if(run)return stop();run=1;t0=0;$('play').textContent='Stop';requestAnimationFrame(tick)});
+$('zero').addEventListener('click',()=>{stop();set([0,0,0,0,0,0]);draw()});
+AX.forEach(a=>$(a[0]).addEventListener('input',()=>{if(run)stop();draw()}));$('view').addEventListener('input',draw);
+let dx=null;$('rob').addEventListener('pointerdown',e=>{dx=[e.clientX,+$('view').value];$('rob').setPointerCapture(e.pointerId)});
+$('rob').addEventListener('pointermove',e=>{if(dx){$('view').value=((dx[1]+(e.clientX-dx[0])*.5+540)%360+360)%360-180;draw()}});
+['pointerup','pointercancel'].forEach(n=>$('rob').addEventListener(n,()=>dx=null));
+$('copy').addEventListener('click',async()=>{let m='Copied';try{await navigator.clipboard.writeText($('code').textContent)}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);m='Selected: press Ctrl+C'}$('copy').textContent=m;setTimeout(()=>$('copy').textContent='Copy the code',2500)});
+const ro=new ResizeObserver(draw);ro.observe($('rob'));draw();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

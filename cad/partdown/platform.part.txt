@@ -1,0 +1,44 @@
+partdown 2
+part "Platformă mobilă" {
+  use base = part("base_plate.part")
+  material "6061-T6"
+  color "#c9ced3"
+  made by machine then drill
+  or made by waterjet then machine, material "7075-T6"
+
+  param thick: length = 22 in 18..28 "Grosime"
+  param corner_r: length = 290 in 280..300 "Raza colțurilor"
+  let c = cos(30 deg)
+  let low = 50
+
+  // A triangle with cut corners. Each corner carries two legs.
+  sketch plan on xy(low) {
+    outline = polygon([[-corner_r * c - 47.5, -corner_r / 2 + 95 * c], [-corner_r * c + 47.5, -corner_r / 2 - 95 * c], [corner_r * c - 47.5, -corner_r / 2 - 95 * c], [corner_r * c + 47.5, -corner_r / 2 + 95 * c], [95, corner_r], [-95, corner_r]], corner: 10)
+  }
+  plate = extrude(plan, thick)
+  // Six windows make the moving plate lighter.
+  sketch window_plan on plate.top {
+    half = polygon([[16, -200], [98, -200], [78, -138], [42, -118], [16, -124]], corner: 10)
+    windows = spin(half + mirror(half, across: y), count: 3)
+  }
+  windows = cut(window_plan)
+  rim = chamfer(edges(plate.top, plate.sides), 1.5)
+
+  let tx = base.tx
+  let ty = base.ty
+  let px = base.px
+  let py = base.py
+  let hole_a = formula(u, v, is: [tx + px * u - py * v, ty + py * u + px * v])
+  let hole_b = formula(u, v, is: [-tx - px * u + py * v, ty + py * u + px * v])
+  // Screws into the six upper brackets, with their heads sunk.
+  bracket_screws = hole(plate.top, at: [hole_a(40, 18), hole_a(40, -18), hole_a(-40, 18), hole_a(-40, -18), hole_b(40, 18), hole_b(40, -18), hole_b(-40, 18), hole_b(-40, -18)], d: 9, counterbore_d: 15, counterbore_depth: 9)
+  more_bracket_screws = spin(bracket_screws, count: 3, about: z)
+  // Threads for the load flange, turned square to the enclosure.
+  flange_taps = hole(plate.top, at: ring(center: [0, 0], d: 170, count: 4, start: 0 deg), thread: "M8", depth: 18)
+
+  frame top = place(origin: [0, 0, low + thick], z: [0, 0, 1], x: [1, 1, 0])
+  frame joint_a = spin(place(origin: [tx, ty, 0], z: [px, py, 0], x: [base.dx / base.leg, base.dy / base.leg, base.home / base.leg]), count: 3, about: z)
+  frame joint_b = spin(place(origin: [-tx, ty, 0], z: [-px, py, 0], x: [-base.dx / base.leg, base.dy / base.leg, base.home / base.leg]), count: 3, about: z)
+  frame seats_a = spin(place(origin: [tx, ty, low], z: [0, 0, -1], x: [px, py, 0]), count: 3, about: z)
+  frame seats_b = spin(place(origin: [-tx, ty, low], z: [0, 0, -1], x: [-px, py, 0]), count: 3, about: z)
+}

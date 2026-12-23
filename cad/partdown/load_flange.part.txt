@@ -1,0 +1,15 @@
+partdown 2
+part "Flanșă de sarcină" {
+  material "6061-T6"
+  color "#b9bfc5"
+  made by machine then drill
+  or made by waterjet then drill, material "1018 steel"
+  sketch plan on xy { outline = rect(150, 150, corner: 8) }
+  plate = extrude(plan, 15)
+  rim = chamfer(edges(plate.top, plate.sides), 1.5)
+  screws = hole(plate.top, at: ring(center: [0, 0], d: 170, count: 4, start: 45 deg), d: 9)
+  cube_screws = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [60, 60]), d: 9, counterbore_d: 15, counterbore_depth: 9)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, 15], z: [0, 0, 1])
+  frame screw_seats = axis(screws, at: plate.top)
+}

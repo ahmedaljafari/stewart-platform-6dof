@@ -1,0 +1,17 @@
+partdown 2
+part "Ax de articulație" {
+  bought
+  material "1018 steel"
+  color "#d5d9dd"
+  designation "Bolț călit d{d} x {length}, cu două siguranțe"
+  param d: length = 12 in 10..16 "Diametru"
+  param length: length = 64 in 50..80 "Lungime"
+  param grip: length = 57 in 50..70 "Între siguranțe"
+  sketch plan on yz { outline = circle(d: d) }
+  pin = extrude(plan, length, both: true)
+  ends = chamfer(edges(pin.start + pin.end), 1)
+  sketch ring_plan on yz(grip / 2 + 0.3) { ring = circle(d: d + 7) }
+  ring_right = extrude(ring_plan, 1.2)
+  ring_left = mirror(ring_right, across: yz)
+  frame center = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

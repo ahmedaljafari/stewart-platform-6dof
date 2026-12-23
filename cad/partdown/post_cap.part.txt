@@ -1,0 +1,11 @@
+partdown 2
+part "Capac de profil" {
+  bought
+  material "PA12"
+  color "#55585d"
+  designation "Capac profil 45x45"
+  sketch plan on xy { outline = rect(45, 45, corner: 3) }
+  cap = extrude(plan, 5)
+  rim = chamfer(edges(cap.top, cap.sides), 1.5)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

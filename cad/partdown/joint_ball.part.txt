@@ -1,0 +1,11 @@
+partdown 2
+part "Bilă cu distanțiere" {
+  bought
+  material "1018 steel"
+  color "#d5d9dd"
+  designation "Distanțiere 16 x 20 x 9,2 (bila vine cu capul de tijă)"
+  sketch half_plan on xz { half = path([-19.8, 0], line([19.8, 0]), line([19.8, 10]), line([10.6, 10]), line([10.6, 9.4488]), arc([-10.6, 9.4488], center: [0, 0], way: ccw), line([-10.6, 10]), line([-19.8, 10])) }
+  ball = revolve(half_plan, axis: x)
+  bore = hole(ball.right, at: [0, 0], d: 16)
+  frame center = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

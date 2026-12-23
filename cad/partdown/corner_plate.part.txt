@@ -1,0 +1,14 @@
+partdown 2
+part "Placă de colț" {
+  material "1018 steel"
+  color "#aeb4ba"
+  made by laser then coat
+  or made by waterjet, material "304 stainless"
+  // Lies on XZ against the outside of the frame, with its back at y = 0.
+  // why: the two front rails carry their open corner, so these plates hold them like brackets.
+  sketch plan on xz { outline = polygon([[1, 1], [200, 1], [200, 88], [44, 88], [44, 160], [1, 160]], corner: 3) }
+  plate = extrude(plan, 6)
+  holes = hole(plate.front, at: [[22.5, 25], [22.5, 85], [22.5, 145], [75, 22.5], [185, 22.5], [75, 67.5], [185, 67.5]], d: 9)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(holes, at: plate.front)
+}

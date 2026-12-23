@@ -1,0 +1,22 @@
+partdown 2
+part "Cap de tijă sferic" {
+  bought
+  material "1018 steel"
+  color "#adb3b9"
+  designation "Cap de tijă ISO 12240-4, M16x1,5 interior, alezaj 16, cu contrapiuliță"
+  // Sizes follow the standard: 64 from the ball to the shank's end, and 15° of tilt.
+  sketch eye_plan on yz { eye = circle(d: 42) }
+  eye = extrude(eye_plan, 15, both: true)
+  eye_rims = chamfer(edges(eye.start + eye.end), 1)
+  sketch shank_plan on xy(-64) { outline = circle(d: 27) }
+  shank = extrude(shank_plan, 48)
+  sketch nut_plan on xy(-76) { outline = circle(d: 38) }
+  nut = extrude(nut_plan, 12)
+  nut_rims = chamfer(edges(nut.start + nut.end, nut.sides), 1.5)
+  // The seat of the ball.
+  sketch seat_plan on xz { half = path([-14.3, 0], line([14.3, 0]), arc([-14.3, 0], center: [0, 0], way: ccw)) }
+  seat = cut(seat_plan, axis: x)
+  socket = hole(nut.start, at: [0, 0], thread: "M16x1.5", depth: 30)
+  frame center = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame ball = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

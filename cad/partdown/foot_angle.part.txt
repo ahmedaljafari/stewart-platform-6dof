@@ -1,0 +1,19 @@
+partdown 2
+part "Colțar" {
+  bought
+  material "6061-T6"
+  color "#b4bac0"
+  designation "Colțar turnat 43x43, canal 10"
+  param wall_h: length = 28.5 in 20..34 "Înălțimea găurii din spate"
+  // Stands on XY with its back on the plane y = 0.
+  sketch side_plan on yz { outline = polygon([[0, 0], [-43, 0], [-43, 6], [-6, 6], [-6, 43], [0, 43]]) }
+  angle = extrude(side_plan, 42, both: true)
+  sketch web_plan on yz(17) { web = polygon([[-2, 2], [-42, 2], [-42, 7], [-7, 42], [-2, 42]]) }
+  web_right = extrude(web_plan, 4)
+  web_left = mirror(web_right, across: yz)
+  floor_hole = hole(angle.near([0, -40, 6]), at: [0, -28.5, 6], d: 9)
+  wall_hole = hole(angle.back, at: [0, wall_h], d: 9)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame floor_screw = place(origin: [0, -28.5, 6], z: [0, 0, 1])
+  frame wall_screw = place(origin: [0, -6, wall_h], z: [0, -1, 0])
+}

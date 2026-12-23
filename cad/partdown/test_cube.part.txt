@@ -1,0 +1,22 @@
+partdown 2
+part "Cub de test" {
+  material "6061-T6"
+  color "#d3d7db"
+  made by machine then drill
+  or made by machine, material "1018 steel"
+  sketch plan on xy { outline = rect(100, 100, corner: 3) }
+  cube = extrude(plan, 100)
+  rim = chamfer(edges(cube.top, cube.sides), 1.5)
+  // The round pattern marks the four side faces for measuring.
+  sketch mark_plan on cube.front {
+    ring = circle(d: 58, center: [0, 50]) - circle(d: 52, center: [0, 50])
+    ticks = move(spin(circle(d: 6, center: [0, 36]), count: 8), by: [0, 50])
+    hub = circle(d: 14, center: [0, 50])
+  }
+  mark = cut(mark_plan, depth: 1.5)
+  more_marks = spin(mark, count: 4, about: z)
+  top_center = hole(cube.top, at: [0, 0], thread: "M16", depth: 25)
+  top_holes = hole(cube.top, at: grid(center: [0, 0], count: [2, 2], step: [64, 64]), thread: "M8", depth: 18)
+  low_holes = hole(cube.bottom, at: grid(center: [0, 0], count: [2, 2], step: [60, 60]), thread: "M8", depth: 18)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

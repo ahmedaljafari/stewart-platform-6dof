@@ -1,0 +1,16 @@
+partdown 2
+part "Actuator liniar, tijă" {
+  use base = part("base_plate.part")
+  bought
+  material "304 stainless"
+  color "#e3e6e9"
+  designation ""
+  // Origin at the upper ball. The rod ends where the rod end screws on.
+  sketch plan on xy(-374) { outline = circle(d: 28) }
+  rod = extrude(plan, 297.5)
+  tip = chamfer(edges(rod.end), 1)
+  sketch stud_plan on xy(-77) { stud = circle(d: 16) }
+  stud = extrude(stud_plan, 29)
+  frame axis_line = place(origin: [0, 0, -base.leg], z: [0, 0, 1], x: [1, 0, 0])
+  frame ball = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

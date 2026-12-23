@@ -1,0 +1,50 @@
+{
+ "title": "Panou de comandă lovit",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 3,
+ "body": "panel_bracket",
+ "dependsOn": [
+  "panel_box",
+  "posts[2]"
+ ],
+ "partMaterial": "1018 steel",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 887625848,
+  "yieldWhenRun": 235,
+  "others": "d6hezt52166136261:0nhoe,20sud,2exv5,2qci0,5gvij,669pt,8mjwr,a3k42,a7do8,acm94,amtng,bohrf,fk506,fmvwx,fnzsq,i2dd8,iodeo,j1u5b,k0cau,kt0m8,lqkir,mxpyr,ohirt,q17mq,skaq5,t1fwi,uvj3u,uzh3g qyhe5 qn125 53.6 161000000 1005.8 -555.2 -765.2 -370.5,wrbm8,xcg13 5m9jh ref9f 1.5 3480000 0 72.2 95 0,ydom8,zaeei,ztcke"
+ },
+ "partBox": [
+  [0,-20,-140],
+  [10,190,140]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Șuruburi în stâlp",
+   "faces": [
+    "post_screws hole [-1,0,0] from [0,-4.5,-126.5] to [10,4.5,-117.5] 0t7z-lbb2-314-xq5o-xz5j-@bez9",
+    "post_screws hole [-1,0,0] from [0,-4.5,-100.5] to [10,4.5,-91.5] 0t7z-b0ih-314-dnum-xz5j-@zl7i",
+    "post_screws hole [-1,0,0] from [0,-4.5,91.5] to [10,4.5,100.5] 0t7z-c520-314-ka85-xq5o-@013r",
+    "post_screws hole [-1,0,0] from [0,-4.5,117.5] to [10,4.5,126.5] 0t7z-w3rv-314-xz5j-xq5o-@3wg0"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lovitură pe buton",
+   "faces": [
+    "box_screws hole [-1,0,0] from [0,37.25,-57.75] to [10,42.75,-52.25] 0t7z-lbb2-314-r7jn-v13s-@4d2u",
+    "box_screws hole [-1,0,0] from [0,37.25,52.25] to [10,42.75,57.75] 0t7z-c520-314-u1v8-4yhz-@6ox9",
+    "box_screws hole [-1,0,0] from [0,162.25,-57.75] to [10,167.75,-52.25] 0t7z-bkrc-314-4yhz-u1v8-@0uhk",
+    "box_screws hole [-1,0,0] from [0,162.25,52.25] to [10,167.75,57.75] 0t7z-kr0e-314-v13s-r7jn-@f5ov"
+   ],
+   "through": [114,157,18],
+   "newtons": [-400,0,-300],
+   "supports": false
+  }
+ ]
+}

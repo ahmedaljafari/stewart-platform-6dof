@@ -1,0 +1,33 @@
+partdown 2
+part "Furcă de articulație" {
+  material "1018 steel"
+  color "#8d949b"
+  made by machine then drill
+  or made by cast as "Turnare", material "304 stainless"
+
+  param pin_h: length = 50 in 46..60 "Înălțimea axului"
+  param pin_d: length = 12 in 10..16 "Diametrul axului"
+  param gap: length = 33 in 32..42 "Distanța dintre urechi"
+  param ear_w: length = 22 in 20..32 "Lățimea urechii"
+  param hole_d: length = 9 in 6.8..9 "Gaura șuruburilor"
+
+  sketch foot_plan on xy { outline = rect(98, 56, corner: 8) }
+  foot = extrude(foot_plan, 12)
+  // Two ears carry the pin. The room between them lets the joint tilt.
+  // why: narrow ear tops keep clear of the cylinder's rear clevis when the leg leans sideways.
+  sketch ear_plan on yz(gap / 2) {
+    ear = slot(from: [0, 8], to: [0, pin_h], width: ear_w)
+    foot_web = polygon([[-20, 6], [20, 6], [ear_w / 2, 30], [-ear_w / 2, 30]])
+    outline = (ear + foot_web) - move(rect(60, 40), by: [0, -20])
+  }
+  ear_right = extrude(ear_plan, 12)
+  ear_left = mirror(ear_right, across: yz)
+  frame pin_end = place(origin: [gap / 2 + 12, 0, pin_h], z: [1, 0, 0])
+  bore = hole(pin_end, at: [0, 0], d: pin_d)
+  screws = hole(foot.top, at: grid(center: [0, 0], count: [2, 2], step: [80, 36]), d: hole_d)
+
+  frame seat = place(foot.bottom, at: [0, 0])
+  frame pin = place(origin: [0, 0, pin_h], z: [1, 0, 0], x: [0, 0, 1])
+  frame screw_tops = axis(screws, at: foot.top)
+  frame screw_faces = axis(screws, at: foot.bottom)
+}
